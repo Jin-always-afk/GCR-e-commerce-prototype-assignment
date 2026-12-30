@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Degayo UAE prototype</title>
+<meta name="claude:search" content="A clickable student prototype of a cross-border online shop that sells Malaysian specialty coffee beans and tea to customers in the United Arab Emirates, in English and Arabic with prices in dirhams. Shoppers browse coffee and tea, add to cart and try a simulated checkout with card, Apple Pay and pay-in-4 options, and cafe owners can send a trade enquiry. Coffee brown, cherry red and tea green storefront with an illustrated coffee bag and cup, plus a presenter guide for a university e-commerce assignment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf9,#1b1512);
+--alt:light-dark(#fff6e8,#271e17);
+--card:light-dark(#ffffff,#241c17);
+--ink:light-dark(#2b1d16,#f7eee8);
+--soft:light-dark(#76625a,#cdb9ae);
+--line:light-dark(#f1e5d9,#45362d);
+--brown:#7a4a32;--brown2:light-dark(#7a4a32,#e6c3ac);
+--red:#d7193f;--red2:light-dark(#c0123a,#ff6f88);
+--gold:#f6b93b;--gold2:light-dark(#fff0cc,#3a2c10);
+--teal:#0f9d94;--teal3:light-dark(#0b7f78,#5fd6cc);--teal2:light-dark(#dcf4f1,#10302d);
+--leaf:#2f7d4a;--leaf2:light-dark(#e3f3e6,#16301e);
+--shadow:0 10px 30px light-dark(rgba(120,70,30,.10),rgba(0,0,0,.45))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+:root[lang=ar] body{font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;font-size:17px}
+h1,h2,h3{font-family:Outfit,Manrope,system-ui,sans-serif;line-height:1.08;margin:0 0 .45em;letter-spacing:-.015em}
+:root[lang=ar] h1,:root[lang=ar] h2,:root[lang=ar] h3{font-family:Tajawal,sans-serif;font-weight:800;letter-spacing:0;line-height:1.25}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(27px,3.4vw,38px);font-weight:700}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 1em}
+a{color:var(--red2)}
+img,svg{max-width:100%}
+svg{direction:ltr}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:6px 16px}
+header{position:sticky;top:0;z-index:20;background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font:800 25px/1 Outfit,sans-serif;margin-inline-end:auto}
+.logo small{font:700 12px/1 Manrope,sans-serif;background:var(--red);color:#fff;border-radius:6px;padding:4px 6px}
+nav.main{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+nav.main a[aria-current=page]{color:var(--red2);box-shadow:inset 0 -3px 0 var(--red)}nav.main a:hover{background:var(--alt)}
+.tools{display:flex;gap:8px;align-items:center}
+.tbtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;padding:8px 12px;border-radius:99px;min-height:44px}
+.tbtn:hover{border-color:var(--teal)}
+.cartbtn{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;border-radius:12px;padding:8px 14px;font-weight:800;text-decoration:none;min-height:44px}
+.cartbtn b{background:#fff;color:var(--red2);border-radius:99px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 22px;min-height:48px;font-weight:700;font-size:16px;text-decoration:none;background:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn.b{background:var(--teal3);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.w{background:#fff;color:var(--brown)}
+.hero{background:radial-gradient(circle at 88% 18%,var(--teal2),transparent 42%),linear-gradient(160deg,var(--gold2),var(--bg) 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,4vw,56px);align-items:center}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:36ch;color:var(--soft)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-block;background:var(--teal2);color:var(--ink);font-weight:700;font-size:13px;border-radius:99px;padding:5px 12px;margin-bottom:14px}
+.trust{background:var(--teal2);color:var(--ink)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.trust div{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;line-height:1.3}
+.trust svg{flex:none;width:34px;height:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card a.pic{display:block;background:var(--alt);padding:14px 20px 4px;text-align:center}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:19px;margin:0}
+.card h3 a{color:inherit;text-decoration:none}
+.price{font-weight:800;font-size:19px;color:var(--red2)}
+.price s{color:var(--soft);font-weight:500;font-size:14px;margin-inline-start:6px}
+.meta{color:var(--soft);font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card .row:last-child{margin-top:auto;justify-content:space-between}
+.tag{font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px;background:var(--alt);color:var(--ink)}
+.tag.g{background:var(--teal3);color:#fff}
+.notes{display:flex;gap:6px;flex-wrap:wrap}
+.notes span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head p{color:var(--soft);margin:0}
+.dark{background:var(--brown);color:#fff}
+.dark .lead,.dark .meta{color:#e8d3c6}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.roast{display:grid;gap:10px}
+.roast a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;color:inherit;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 16px;min-height:56px}
+.roast a:hover{background:rgba(255,255,255,.15)}
+.barf{height:12px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.barf i{display:block;height:100%;background:linear-gradient(90deg,#d9a46c,#4a2a1c)}
+:root[dir=rtl] .barf i{background:linear-gradient(270deg,#d9a46c,#4a2a1c)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.steps3 div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.steps3 b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font:800 19px Outfit,sans-serif;margin-bottom:8px}
+.gift{background:var(--gold);color:#2b1d16}
+footer{background:var(--alt);color:var(--ink);border-top:1px solid var(--line);font-size:15px;padding-bottom:96px!important}
+footer .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+footer a,footer .lnk{color:var(--red2);text-decoration:none}
+footer h4{font:700 17px Outfit,sans-serif;margin:0 0 8px;color:var(--ink)}
+:root[lang=ar] footer h4{font-family:Tajawal,sans-serif}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pay{display:flex;flex-wrap:wrap;gap:6px}
+.pay span{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:800;font-size:12px;border-radius:6px;padding:4px 8px}
+.fine{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:13px;color:var(--soft)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.filters input{flex:1 1 240px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font-size:16px;min-height:48px}
+.pill{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-weight:700;min-height:44px}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.empty{padding:40px;text-align:center;color:var(--soft)}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.pd .art{background:var(--alt);border-radius:24px;padding:28px;text-align:center}
+.crumbs{font-size:14px;color:var(--soft);margin-bottom:12px}
+.crumbs a{color:var(--soft)}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.qty button{border:0;background:none;width:48px;height:48px;font-size:22px;font-weight:800}
+.qty output{min-width:40px;text-align:center;font-weight:800}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.facts b{display:block;font-size:15px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.opts button{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-height:44px;font-weight:700}
+.opts button[aria-pressed=true]{border-color:var(--red);color:var(--red2)}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .mini{background:var(--alt);border-radius:12px;padding:4px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);position:sticky;top:96px}
+.sum dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:0 0 14px}
+.sum dt{color:var(--soft)}
+.sum dd{margin:0;text-align:end;font-weight:600}
+.sum .tot{font-weight:800;font-size:20px;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;background:var(--leaf)}
+.stepper{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.stepper span{flex:1 1 120px;text-align:center;padding:10px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:14px}
+.stepper span.on{border-color:var(--red);color:var(--red2)}
+.stepper span.done{background:var(--brown);border-color:var(--brown);color:#fff}
+form .f{display:grid;gap:4px;margin-bottom:14px}
+form label{font-weight:700;font-size:14px}
+form input,form select,form textarea{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;font-size:16px;min-height:48px;width:100%}
+form textarea{min-height:110px}
+.err{color:var(--red2);font-size:13px;min-height:1em}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer;min-height:56px}
+.opt:has(input:checked){border-color:var(--red);box-shadow:0 0 0 3px light-dark(#fbd3d9,#4d1019)}
+.opt input{width:20px;height:20px;accent-color:var(--red);min-height:0}
+.opt small{display:block;color:var(--soft)}
+.callout{background:var(--alt);border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
+.callout.g{background:var(--leaf2)}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:24px 0}
+.track div{border-top:6px solid var(--line);padding-top:8px;font-size:14px}
+.track div.on{border-color:var(--leaf)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;padding:12px 0;min-height:44px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+th{background:var(--alt)}
+.toast{position:fixed;inset-inline-start:50%;bottom:24px;transform:translateX(-50%);background:#1d120e;color:#fff;border-radius:12px;padding:12px 18px;box-shadow:var(--shadow);z-index:60;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px)}
+:root[dir=rtl] .toast{transform:translateX(50%)}
+.toast a{color:#ffb3bd;font-weight:800}
+.wa{position:fixed;inset-inline-end:16px;bottom:16px;z-index:30;background:#25d366;color:#08331a;border-radius:99px;padding:12px 16px;font-weight:800;text-decoration:none;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center;min-height:48px}
+.guidebtn{display:none;position:fixed;inset-inline-start:16px;bottom:16px;z-index:30;background:#1d120e;color:#fff;border:2px solid var(--red);border-radius:99px;padding:10px 16px;font-weight:800;min-height:48px}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(580px,100vw);background:var(--bg);z-index:70;box-shadow:-10px 0 40px rgba(0,0,0,.3);overflow-y:auto;padding:20px 20px 40px;transform:translateX(105%);transition:transform .25s;direction:ltr;text-align:left}
+.drawer.open{transform:none}
+.drawer h2{font-size:28px;font-family:Outfit,sans-serif}
+.drawer h3{font-size:19px;margin-top:22px;font-family:Outfit,sans-serif}
+.drawer,.drawer p,.drawer li,.drawer td,.drawer th{font-family:Manrope,sans-serif;font-size:14px}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:65}
+.secmap{display:flex;gap:6px;flex-wrap:wrap}
+.secmap span{font-size:12px;font-weight:800;background:var(--red);color:#fff;border-radius:6px;padding:2px 7px}
+.ut input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 8px;font-size:14px}
+.hidden{display:none!important}
+main{padding-bottom:40px}
+.icon-btn{display:inline-grid;place-items:center;min-width:44px;height:44px;border-radius:99px;border:0;background:var(--red);color:#fff;font:700 24px/1 Outfit,sans-serif;text-decoration:none;padding:0 12px}
+a.icon-btn{font-size:14px;background:var(--teal3);padding:0 16px}
+.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{display:grid;gap:8px;justify-items:center;text-align:center;text-decoration:none;color:var(--ink);border-radius:20px;padding:18px 12px 16px;font:700 18px Outfit,sans-serif;min-height:44px}
+:root[lang=ar] .tile{font-family:Tajawal,sans-serif}
+.tile small{font:500 13px Manrope,sans-serif;color:var(--soft)}
+.tile:nth-child(1){background:light-dark(#ffe3e8,#3a1820)}.tile:nth-child(2){background:var(--teal2)}.tile:nth-child(3){background:var(--gold2)}.tile:nth-child(4){background:var(--alt);box-shadow:inset 0 0 0 1.5px var(--line)}
+.tile:hover{transform:translateY(-3px)}
+.textlink{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--gold);padding-block:10px}
+#app>section{animation:up .55s ease both}#app>section:nth-child(2){animation-delay:.08s}#app>section:nth-child(3){animation-delay:.16s}#app>section:nth-child(4){animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.present .guidebtn{display:inline-flex}
+@media(max-width:900px){
+.hero .wrap,.split,.pd,.two{grid-template-columns:minmax(0,1fr)}
+.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sum{position:static}
+}
+@media(max-width:600px){
+.steps3,.cols2,.facts,.trust .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
+.roast a{grid-template-columns:110px minmax(0,1fr)}.roast a span:last-child{display:none}
+.track{grid-template-columns:repeat(2,minmax(0,1fr))}
+nav.main{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+:root[dir=rtl] nav.main{-webkit-mask-image:linear-gradient(270deg,#000 85%,transparent);mask-image:linear-gradient(270deg,#000 85%,transparent)}
+nav.main a{flex:none}
+.guidebtn{display:none}body.present .guidebtn{bottom:12px;padding:6px 12px;font-size:13px}
+.wa{padding:12px;bottom:12px}.wa span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.steam path{animation:rise 3.4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.1s}.steam path:nth-child(3){animation-delay:2.2s}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-16px)}}
+</style>
+</head>
+<body>
+<div class="note" id="disclaimer"></div>
+<header>
+ <div class="bar">
+  <a class="logo" href="#/" aria-label="Degayo UAE">
+   <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#c8102e"/><ellipse cx="20" cy="20" rx="8" ry="12" fill="#fff" transform="rotate(25 20 20)"/><path d="M16 10c6 6 2 14 8 20" stroke="#c8102e" stroke-width="2.4" fill="none" transform="rotate(25 20 20)"/></svg>
+   Degayo <small>UAE</small>
+  </a>
+  <nav class="main" id="nav"></nav>
+  <div class="tools">
+   <button class="tbtn" type="button" id="langbtn" data-lang="ar">العربية</button>
+   <button class="tbtn" type="button" id="curbtn" data-cur="USD">AED</button>
+   <a class="cartbtn" href="#/cart" id="cartlink"></a>
+  </div>
+ </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+<a class="wa" id="wa" href="#/contact"></a>
+<button class="guidebtn" type="button" id="guidebtn">Mission 2 guide</button>
+<div class="shade hidden" id="shade"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Mission 2 guide" aria-hidden="true"></aside>
+<div id="toastbox" aria-live="polite"></div>
+<script>
+{
+/* ---------- data (all prices are prototype samples) ---------- */
+const USD = 3.6725;          // AED is pegged to the US dollar
+const FREE_SHIP = 250;       // AED
+const SHIP = {std:{fee:35,days:'4–7'},exp:{fee:65,days:'2–3'}};
+const EMIRATES=['Dubai','Abu Dhabi','Sharjah','Ajman','Umm Al Quwain','Ras Al Khaimah','Fujairah'];
+const EMIRATES_AR={'Dubai':'دبي','Abu Dhabi':'أبوظبي','Sharjah':'الشارقة','Ajman':'عجمان','Umm Al Quwain':'أم القيوين','Ras Al Khaimah':'رأس الخيمة','Fujairah':'الفجيرة'};
+const EXP_OK=['Dubai','Abu Dhabi','Sharjah'];
+
+const P=[
+ {id:'red-blend',cat:'coffee',roast:3,price:59,sizes:[['250 g',59],['1 kg',189]],best:1,bag:'#c8102e',
+  n:{en:'Signature Red Blend',ar:'الخلطة الحمراء المميزة'},
+  s:{en:'Medium-dark espresso blend',ar:'خلطة إسبريسو بتحميص متوسط إلى داكن'},
+  notes:[{en:'Dark chocolate',ar:'شوكولاتة داكنة'},{en:'Caramel',ar:'كراميل'},{en:'Full body',ar:'قوام كثيف'}],
+  d:{en:'Our house espresso blend. Rich and sweet in milk drinks, bold on its own. Roasted in Shah Alam, Malaysia.',ar:'خلطة الإسبريسو الخاصة بنا. غنية وحلوة مع الحليب، وقوية عند شربها وحدها. محمّصة في شاه علم بماليزيا.'}},
+ {id:'rwanda-brazil',cat:'coffee',roast:2,price:65,sizes:[['250 g',65],['1 kg',209]],best:1,bag:'#8a3b2a',
+  n:{en:'Rwanda–Brazil Blend',ar:'خلطة رواندا والبرازيل'},
+  s:{en:'Balanced blend for filter and espresso',ar:'خلطة متوازنة للفلتر والإسبريسو'},
+  notes:[{en:'Red fruit',ar:'فواكه حمراء'},{en:'Nutty',ar:'مكسرات'},{en:'Smooth',ar:'ناعم'}],
+  d:{en:'Bright Rwandan coffee meets sweet, nutty Brazil. Works as espresso or as pour-over.',ar:'قهوة رواندية منعشة مع قهوة برازيلية حلوة بنكهة المكسرات. تصلح للإسبريسو أو التقطير.'}},
+ {id:'predecessor',cat:'coffee',roast:3,price:62,sizes:[['250 g',62],['1 kg',199]],bag:'#3d2418',
+  n:{en:"Predecessor's Espresso",ar:'إسبريسو بريديسيسور الكلاسيكي'},
+  s:{en:'Classic dark espresso',ar:'إسبريسو داكن كلاسيكي'},
+  notes:[{en:'Cocoa',ar:'كاكاو'},{en:'Toasted nuts',ar:'مكسرات محمصة'},{en:'Low acidity',ar:'حموضة منخفضة'}],
+  d:{en:'A traditional, low-acid espresso for people who like their coffee strong.',ar:'إسبريسو تقليدي منخفض الحموضة لمحبي القهوة القوية.'}},
+ {id:'successor',cat:'coffee',roast:2,price:68,sizes:[['250 g',68],['1 kg',219]],bag:'#b5651d',
+  n:{en:"Successor's Espresso",ar:'إسبريسو سكسيسور الحديث'},
+  s:{en:'Modern, fruit-forward espresso',ar:'إسبريسو حديث بنكهة الفواكه'},
+  notes:[{en:'Berries',ar:'توت'},{en:'Honey',ar:'عسل'},{en:'Clean finish',ar:'مذاق نهائي نقي'}],
+  d:{en:'A lighter, modern espresso with fruit and honey notes. Great as a flat white.',ar:'إسبريسو أخف وأحدث بنكهات الفواكه والعسل. رائع كفلات وايت.'}},
+ {id:'drip-bags',cat:'coffee',roast:2,price:45,sizes:[['10 bags',45]],best:1,bag:'#d9a46c',
+  n:{en:'Brew At Home Drip Bags',ar:'أكياس تقطير للتحضير المنزلي'},
+  s:{en:'Pour-over coffee, no machine needed',ar:'قهوة مقطرة بدون آلة'},
+  notes:[{en:'Easy',ar:'سهل'},{en:'Office friendly',ar:'مناسب للمكتب'}],
+  d:{en:'Hang the bag on your cup, pour hot water, and enjoy fresh coffee in 3 minutes. Good for the office.',ar:'علّق الكيس على كوبك، واسكب الماء الساخن، واستمتع بقهوة طازجة خلال 3 دقائق. مناسب للمكتب.'}},
+ {id:'sencha',cat:'tea',roast:0,price:39,sizes:[['15 pyramid bags',39],['100 g loose leaf',49]],bag:'#5e8b4f',brand:'Roleaf',
+  n:{en:'Roleaf Japanese Sencha',ar:'شاي سنشا الياباني من رولييف'},
+  s:{en:'Green tea, fresh and grassy',ar:'شاي أخضر منعش'},
+  notes:[{en:'Green tea',ar:'شاي أخضر'},{en:'Light',ar:'خفيف'}],
+  d:{en:'Classic Japanese green tea in pyramid bags or loose leaf.',ar:'شاي أخضر ياباني كلاسيكي في أكياس هرمية أو أوراق سائبة.'}},
+ {id:'chava-chai',cat:'tea',roast:0,price:42,sizes:[['15 pyramid bags',42]],best:1,bag:'#a8492b',brand:'Roleaf',
+  n:{en:'Roleaf Chava Chai',ar:'شاي تشافا من رولييف'},
+  s:{en:'Spiced black tea',ar:'شاي أسود بالتوابل'},
+  notes:[{en:'Cardamom',ar:'هيل'},{en:'Cinnamon',ar:'قرفة'},{en:'Great with milk',ar:'رائع مع الحليب'}],
+  d:{en:'Black tea with warm spices. Brew strong and add milk for karak-style chai.',ar:'شاي أسود بالتوابل الدافئة. حضّره قوياً وأضف الحليب لتحصل على شاي كرك.'}},
+ {id:'english-breakfast',cat:'tea',roast:0,price:36,sizes:[['15 pyramid bags',36]],bag:'#7a2e2e',brand:'Roleaf',
+  n:{en:'Roleaf English Breakfast',ar:'شاي الإفطار الإنجليزي من رولييف'},
+  s:{en:'Strong black tea',ar:'شاي أسود قوي'},
+  notes:[{en:'Malty',ar:'مذاق الشعير'},{en:'Bold',ar:'قوي'}],
+  d:{en:'A strong morning black tea that takes milk well.',ar:'شاي أسود قوي للصباح يناسب الحليب.'}},
+ {id:'matcha',cat:'tea',roast:0,price:59,sizes:[['100 g',59]],bag:'#3f7d3a',brand:'Roleaf',
+  n:{en:'Roleaf Matcha Powder',ar:'مسحوق ماتشا من رولييف'},
+  s:{en:'For lattes and baking',ar:'للاتيه والمخبوزات'},
+  notes:[{en:'Green',ar:'أخضر'},{en:'Creamy in milk',ar:'كريمي مع الحليب'}],
+  d:{en:'Matcha powder for iced matcha lattes at home or in your café.',ar:'مسحوق ماتشا لتحضير الماتشا لاتيه المثلج في البيت أو المقهى.'}},
+ {id:'ramadan-box',cat:'gift',roast:2,price:179,was:205,sizes:[['Gift box',179]],bag:'#1d120e',
+  n:{en:'Ramadan Gift Box',ar:'صندوق هدايا رمضان'},
+  s:{en:'Red Blend 250 g, Chava Chai, drip bags, card',ar:'الخلطة الحمراء 250 غ، شاي تشافا، أكياس تقطير، بطاقة'},
+  notes:[{en:'Gift wrap',ar:'تغليف هدايا'},{en:'Free shipping',ar:'شحن مجاني'}],
+  d:{en:'A ready-to-give box for Ramadan and Eid visits: Signature Red Blend 250 g, Chava Chai and 10 drip bags, with a printed card in Arabic or English.',ar:'صندوق جاهز للإهداء في زيارات رمضان والعيد: الخلطة الحمراء المميزة 250 غ، شاي تشافا و10 أكياس تقطير، مع بطاقة مطبوعة بالعربية أو الإنجليزية.'}},
+ {id:'choc-premix',cat:'syrup',roast:0,price:55,sizes:[['1 kg',55]],bag:'#6b3a22',brand:'Degayo Gourmet',notes:[{en:'Rich cocoa',ar:'كاكاو غني'},{en:'Hot or iced',ar:'ساخن أو مثلج'}],
+  n:{en:'Degayo Gourmet Chocolate Premix',ar:'خليط الشوكولاتة من ديغايو غورميه'},
+  s:{en:'Chocolate drink powder for home and cafés',ar:'مسحوق مشروب الشوكولاتة للمنزل والمقاهي'},
+  d:{en:'Our own-brand chocolate premix. Mix with hot or cold milk for a café-style chocolate drink, or add to a mocha.',ar:'خليط شوكولاتة من علامتنا الخاصة. امزجه مع الحليب الساخن أو البارد لمشروب شوكولاتة مثل المقاهي، أو أضفه إلى الموكا.'}},
+ {id:'davinci-syrups',cat:'syrup',trade:1,roast:0,price:0,sizes:[['',0]],bag:'#c8102e',brand:'DaVinci Gourmet',notes:[],
+  n:{en:'DaVinci Gourmet Classic Syrups',ar:'شراب دافنشي غورميه الكلاسيكي'},
+  s:{en:'Caramel, vanilla, hazelnut and more, for café menus',ar:'كراميل وفانيلا وبندق وغيرها لقوائم المقاهي'},
+  d:{en:'Flavoured syrups for lattes, iced drinks and desserts. Supplied to cafés as part of a menu and equipment package.',ar:'شراب منكّه للاتيه والمشروبات المثلجة والحلويات. يُورَّد للمقاهي ضمن باقة القائمة والمعدات.'}},
+ {id:'davinci-sauces',cat:'syrup',trade:1,roast:0,price:0,sizes:[['',0]],bag:'#5a2d1a',brand:'DaVinci Gourmet',notes:[],
+  n:{en:'DaVinci Gourmet Sauces',ar:'صلصات دافنشي غورميه'},
+  s:{en:'Chocolate, caramel and white chocolate sauces',ar:'صلصات الشوكولاتة والكراميل والشوكولاتة البيضاء'},
+  d:{en:'Thick sauces for mochas, frappés and dessert drinks, for café and hotel menus.',ar:'صلصات كثيفة للموكا والفرابيه ومشروبات الحلوى، لقوائم المقاهي والفنادق.'}},
+ {id:'rancilio',cat:'equip',trade:1,roast:0,price:0,sizes:[['',0]],bag:'#9aa3a8',brand:'Rancilio',notes:[],
+  n:{en:'Rancilio espresso machines',ar:'آلات إسبريسو رانشيليو'},
+  s:{en:'Commercial espresso machines for busy cafés',ar:'آلات إسبريسو تجارية للمقاهي المزدحمة'},
+  d:{en:'Italian commercial espresso machines. We can quote the machine together with beans, setup and barista training.',ar:'آلات إسبريسو تجارية إيطالية. يمكننا تقديم عرض سعر للآلة مع الحبوب والتركيب وتدريب الباريستا.'}},
+ {id:'dalla-corte',cat:'equip',trade:1,roast:0,price:0,sizes:[['',0]],bag:'#c9ced1',brand:'Dalla Corte',notes:[],
+  n:{en:'Dalla Corte espresso machines',ar:'آلات إسبريسو دالا كورتي'},
+  s:{en:'Multi-boiler machines for specialty cafés',ar:'آلات متعددة الغلايات للمقاهي المختصة'},
+  d:{en:'Multi-boiler espresso machines with stable temperature, popular with specialty cafés.',ar:'آلات إسبريسو متعددة الغلايات بحرارة ثابتة، شائعة في المقاهي المختصة.'}},
+ {id:'mahlkonig',cat:'equip',trade:1,roast:0,price:0,sizes:[['',0]],bag:'#2b2f33',brand:'Mahlkönig',notes:[],
+  n:{en:'Mahlkönig grinders',ar:'مطاحن مالكونيغ'},
+  s:{en:'Commercial espresso and filter grinders',ar:'مطاحن تجارية للإسبريسو والفلتر'},
+  d:{en:'German commercial grinders for espresso and filter coffee.',ar:'مطاحن تجارية ألمانية لقهوة الإسبريسو والفلتر.'}},
+ {id:'barista-training',cat:'equip',trade:1,roast:0,price:0,sizes:[['',0]],bag:'#0f9d94',brand:'GCR Care',notes:[],
+  n:{en:'Setup & barista training',ar:'التركيب وتدريب الباريستا'},
+  s:{en:'Machine setup, staff training and menu advice',ar:'تركيب الآلات وتدريب الموظفين واستشارات القائمة'},
+  d:{en:'GCR sets up machines and trains café staff in Malaysia. For the UAE this would run through a local service partner.',ar:'تركّب الشركة الآلات وتدرّب موظفي المقاهي في ماليزيا. في الإمارات سيتم ذلك عبر شريك خدمة محلي.'}}
+];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+
+const S={lang:localStorage.getItem('dg_lang')||'en',cur:localStorage.getItem('dg_cur')||'AED',cart:JSON.parse(localStorage.getItem('dg_cart')||'[]'),
+ cat:'all',q:'',step:1,ship:'std',pay:'card',addr:null,guide:false,size:0,grind:0,giftLang:'ar'};
+const save=()=>{localStorage.setItem('dg_cart',JSON.stringify(S.cart));localStorage.setItem('dg_lang',S.lang);localStorage.setItem('dg_cur',S.cur)};
+const L=o=>typeof o==='string'?o:(o[S.lang]??o.en);
+const T=(en,ar)=>S.lang==='ar'?ar:en;
+const TITLES={'':['Degayo UAE','ديغايو الإمارات'],shop:['Shop','المتجر'],product:['Product','المنتج'],cart:['Cart','السلة'],checkout:['Checkout','إتمام الطلب'],order:['Order received','تم استلام الطلب'],trade:['For cafés','للمقاهي'],shipping:['Shipping & FAQ','الشحن والأسئلة'],about:['About','من نحن'],contact:['Contact','اتصل بنا'],privacy:['Privacy','الخصوصية']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>S.cur==='AED'?(S.lang==='ar'?Number(v).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2})+'\u00a0د.إ':'AED\u00a0'+Number(v).toLocaleString('en-US',{maximumFractionDigits:2})):'US$\u00a0'+(v/USD).toFixed(2);
+const em=e=>S.lang==='ar'?(EMIRATES_AR[e]||e):e;
+const arN=(n,one,two,pl,sg)=>n==1?one:n==2?two:(n>=3&&n<=10)?n+' '+pl:n+' '+sg;
+const itemPrice=c=>byId[c.id].sizes[c.s||0][1];
+
+/* ---------- drawings ---------- */
+function bag(p,w=170){const name=L(p.n);const tea=p.cat==='tea';const gift=p.cat==='gift';
+ const sh=`<ellipse cx="100" cy="210" rx="70" ry="7" fill="#000" opacity=".13"/>`;
+ if(p.id==='choc-premix')return `<svg viewBox="0 0 200 220" width="${w}" role="img" aria-label="${esc(name)}">${sh}<rect x="48" y="40" width="104" height="164" rx="14" fill="${p.bag}"/><rect x="44" y="30" width="112" height="22" rx="8" fill="#f6b93b"/><rect x="58" y="84" width="84" height="80" rx="8" fill="#fff6e8"/><text x="100" y="110" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="14" fill="#6b3a22">Degayo</text><text x="100" y="128" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="10" fill="#6b3a22">GOURMET</text><text x="100" y="150" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" fill="#6b3a22">Chocolate</text></svg>`;
+ if(p.cat==='syrup')return `<svg viewBox="0 0 200 220" width="${w}" role="img" aria-label="${esc(name)}">${sh}<rect x="88" y="18" width="24" height="20" rx="3" fill="#2b1d16"/><path d="M84 38h32v20c18 8 22 20 22 34v104a8 8 0 0 1-8 8H70a8 8 0 0 1-8-8V92c0-14 4-26 22-34z" fill="${p.id==='davinci-sauces'?'#5a2d1a':'#e9a23b'}" opacity=".92"/><rect x="66" y="104" width="68" height="62" rx="6" fill="#fff"/><text x="100" y="126" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="11" fill="${p.bag}">DaVinci</text><text x="100" y="140" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" fill="#2b1d16">Gourmet</text><text x="100" y="156" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" fill="#76625a">${p.id==='davinci-sauces'?'Sauce':'Syrup'}</text></svg>`;
+ if(p.id==='mahlkonig')return `<svg viewBox="0 0 200 220" width="${w}" role="img" aria-label="${esc(name)}">${sh}<path d="M76 18h48l-8 46H84z" fill="#cfd5d8"/><rect x="66" y="64" width="68" height="90" rx="8" fill="${p.bag}"/><circle cx="100" cy="98" r="14" fill="#4a5056"/><circle cx="100" cy="98" r="5" fill="#0f9d94"/><rect x="88" y="154" width="24" height="18" fill="#4a5056"/><rect x="56" y="172" width="88" height="32" rx="6" fill="#3a3f44"/></svg>`;
+ if(p.id==='barista-training')return `<svg viewBox="0 0 200 220" width="${w}" role="img" aria-label="${esc(name)}">${sh}<circle cx="100" cy="62" r="26" fill="#f2c9a5"/><path d="M74 54c4-22 48-22 52 0-14-6-38-6-52 0z" fill="#2b1d16"/><path d="M56 200c0-46 20-74 44-74s44 28 44 74z" fill="${p.bag}"/><path d="M84 132l16 22 16-22" fill="#fff"/><path d="M118 168h26c0 18-8 26-13 26s-13-8-13-26z" fill="#fff"/><path d="M144 172c8 0 8 10 0 10" stroke="#fff" stroke-width="3" fill="none"/></svg>`;
+ if(p.cat==='equip')return `<svg viewBox="0 0 200 220" width="${w}" role="img" aria-label="${esc(name)}">${sh}<rect x="30" y="40" width="140" height="22" rx="6" fill="${p.bag}"/><rect x="36" y="62" width="128" height="92" rx="6" fill="${p.id==='dalla-corte'?'#e7eaec':'#7f878c'}"/><rect x="30" y="154" width="140" height="18" rx="4" fill="${p.bag}"/><rect x="48" y="172" width="104" height="30" rx="4" fill="#3a3f44"/><circle cx="72" cy="96" r="10" fill="#2b2f33"/><circle cx="128" cy="96" r="10" fill="#2b2f33"/><rect x="64" y="112" width="16" height="16" rx="3" fill="#2b2f33"/><rect x="120" y="112" width="16" height="16" rx="3" fill="#2b2f33"/><rect x="88" y="78" width="24" height="10" rx="3" fill="#0f9d94"/><path d="M50 26q50-14 100 0" stroke="#d7193f" stroke-width="3" fill="none" opacity=".6"/></svg>`;
+ const brand=p.brand||'Degayo';
+ if(gift)return `<svg viewBox="0 0 200 220" width="${w}" role="img" aria-label="${esc(name)}"><ellipse cx="100" cy="210" rx="80" ry="7" fill="#000" opacity=".15"/><rect x="22" y="80" width="156" height="124" rx="6" fill="#1d120e"/><rect x="16" y="60" width="168" height="34" rx="6" fill="#2b1a14"/><rect x="92" y="60" width="16" height="144" fill="#c8102e"/><path d="M100 60c-30-36-56-10-34 0zM100 60c30-36 56-10 34 0z" fill="#c8102e"/><path d="M40 140l8 4-8 4 4-8-4-8zM150 120l6 3-6 3 3-6-3-6z" fill="#d9a46c"/><text x="100" y="185" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="15" fill="#fff">${S.lang==='ar'?'رمضان':'Ramadan'}</text></svg>`;
+ if(tea)return `<svg viewBox="0 0 200 220" width="${w}" role="img" aria-label="${esc(name)}"><ellipse cx="100" cy="210" rx="70" ry="7" fill="#000" opacity=".15"/><rect x="40" y="30" width="120" height="174" rx="10" fill="${p.bag}"/><rect x="40" y="30" width="120" height="36" rx="10" fill="#000" opacity=".15"/><text x="100" y="54" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="17" fill="#fff">Roleaf</text><path d="M100 82l34 58H66z" fill="#fff" opacity=".92"/><path d="M100 82v-14" stroke="#fff" stroke-width="2"/><path d="M84 124c10-14 24-14 32 0-10 6-22 6-32 0z" fill="${p.bag}"/><text x="100" y="172" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="${name.length>22?11:13}" fill="#fff">${esc(p.n.en.replace('Roleaf ',''))}</text><text x="100" y="190" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" fill="#fff" opacity=".85">${esc(p.sizes[0][0])}</text></svg>`;
+ return `<svg viewBox="0 0 200 220" width="${w}" role="img" aria-label="${esc(name)}"><ellipse cx="100" cy="210" rx="70" ry="7" fill="#000" opacity=".15"/><path d="M44 40h112l10 164H34z" fill="#c9a27e"/><path d="M44 40h112l4 24H40z" fill="#a8825f"/><path d="M60 40l-4-18h88l-4 18z" fill="#b38d69"/><path d="M60 22h80" stroke="#8d6a4b" stroke-width="3"/><rect x="50" y="82" width="100" height="96" rx="6" fill="${p.bag}"/><text x="100" y="106" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="17" fill="#fff">Degayo</text><ellipse cx="100" cy="132" rx="9" ry="13" fill="#fff" transform="rotate(25 100 132)"/><path d="M97 121c5 5 1 12 6 22" stroke="${p.bag}" stroke-width="2" fill="none" transform="rotate(25 100 132)"/><text x="100" y="162" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="${name.length>20?9.5:11}" fill="#fff">${esc(p.n.en.replace(' Blend','').replace(' Drip Bags',''))}</text><text x="100" y="196" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" fill="#5b4330">${esc(p.sizes[0][0])}</text></svg>`}
+
+function hero(){return `<svg viewBox="0 0 640 520" role="img" aria-label="${T('A Degayo coffee bag, a cup of coffee and a glass of tea','كيس قهوة ديغايو وفنجان قهوة وكوب شاي')}" style="width:100%">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b8"/><stop offset="1" stop-color="#fff7ea"/></linearGradient>
+<linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7ddd6"/></linearGradient>
+<linearGradient id="tea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98a3d"/><stop offset="1" stop-color="#8a3b12"/></linearGradient></defs>
+<rect x="0" y="0" width="640" height="420" rx="28" fill="url(#sky)"/>
+<g fill="#b9e6e0"><rect x="40" y="250" width="40" height="170"/><rect x="92" y="200" width="30" height="220"/><path d="M300 420V120l12-60 12 60v300z"/><rect x="340" y="230" width="44" height="190"/><rect x="520" y="260" width="34" height="160"/><rect x="566" y="220" width="40" height="200"/><path d="M430 420V240q30-50 60 0v180z"/></g>
+<rect x="0" y="400" width="640" height="120" fill="#e3a56b"/>
+<rect x="0" y="400" width="640" height="10" fill="#c98a52"/>
+<g class="steam" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".9"><path d="M410 250c-16-24 16-34 0-60"/><path d="M450 245c-16-26 16-38 0-70"/><path d="M490 250c-16-24 16-34 0-60"/></g>
+<ellipse cx="450" cy="408" rx="120" ry="16" fill="#000" opacity=".25"/>
+<ellipse cx="450" cy="400" rx="110" ry="18" fill="#ffffff"/>
+<path d="M370 300h160c0 70-30 100-80 100s-80-30-80-100z" fill="url(#cup)"/>
+<path d="M530 318c40 0 40 50 0 50" stroke="#e7ddd6" stroke-width="12" fill="none"/>
+<ellipse cx="450" cy="300" rx="80" ry="16" fill="#e7ddd6"/>
+<ellipse cx="450" cy="302" rx="72" ry="12" fill="#5a3018"/>
+<path d="M430 300c8-8 32-8 40 0-8 6-32 6-40 0z" fill="#c79a6b"/>
+<g transform="translate(70 170)">
+ <ellipse cx="120" cy="238" rx="120" ry="14" fill="#000" opacity=".22"/>
+ <path d="M30 20h180l20 214H10z" fill="#c9a27e"/><path d="M30 20h180l6 36H24z" fill="#a8825f"/>
+ <path d="M54 20l-6-28h144l-6 28z" fill="#b38d69"/>
+ <path d="M210 20l20 214h-20L196 20z" fill="#000" opacity=".1"/>
+ <rect x="44" y="84" width="152" height="120" rx="8" fill="#c8102e"/>
+ <text x="120" y="122" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="27" fill="#fff">Degayo</text>
+ <ellipse cx="120" cy="155" rx="12" ry="17" fill="#fff" transform="rotate(25 120 155)"/>
+ <path d="M116 141c6 7 1 15 8 28" stroke="#c8102e" stroke-width="2.4" fill="none" transform="rotate(25 120 155)"/>
+ <text x="120" y="192" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="13" fill="#fff">Signature Red Blend</text>
+</g>
+<g transform="translate(560 300)"><path d="M-30 0h60l-8 100h-44z" fill="#fff" opacity=".55"/><path d="M-26 20h52l-6 78h-40z" fill="url(#tea)"/><ellipse cx="0" cy="0" rx="30" ry="6" fill="#fff" opacity=".7"/></g>
+<g fill="#c8102e"><circle cx="330" cy="430" r="9"/><circle cx="346" cy="440" r="9"/><circle cx="318" cy="446" r="8"/></g>
+<path d="M332 422c4-10 14-14 22-12" stroke="#5e8b4f" stroke-width="3" fill="none"/>
+<g fill="#5a3018">${[[260,460],[280,470],[240,476],[600,466],[580,480],[205,470]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="11" transform="rotate(${30+i*25} ${x} ${y})"/>`).join('')}</g>
+</svg>`}
+
+const ico={
+ ship:`<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#fff"/><path d="M7 12h13v10H7zM20 15h4l3 4v3h-7z" fill="#c8102e"/><circle cx="11" cy="23" r="2.5" fill="#1d120e"/><circle cx="23" cy="23" r="2.5" fill="#1d120e"/></svg>`,
+ fresh:`<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#fff"/><ellipse cx="17" cy="17" rx="6" ry="9" fill="#4a2a1c" transform="rotate(25 17 17)"/><path d="M15 9c4 4 1 10 5 17" stroke="#fff" stroke-width="1.6" fill="none" transform="rotate(25 17 17)"/></svg>`,
+ tax:`<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#fff"/><path d="M10 9h14v17l-3-2-2 2-2-2-2 2-2-2-3 2z" fill="#5e8b4f"/><path d="M13 14h8M13 18h6" stroke="#fff" stroke-width="2"/></svg>`,
+ pay:`<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#fff"/><rect x="8" y="11" width="18" height="12" rx="2" fill="#1d120e"/><rect x="8" y="14" width="18" height="2.5" fill="#c8102e"/></svg>`
+};
+
+/* ---------- shell ---------- */
+const NAV=[['#/shop',{en:'Shop',ar:'المتجر'}],['#/trade',{en:'For cafés',ar:'للمقاهي'}],['#/shipping',{en:'Shipping & FAQ',ar:'الشحن والأسئلة'}],['#/about',{en:'About',ar:'من نحن'}],['#/contact',{en:'Contact',ar:'اتصل بنا'}]];
+function shell(route){
+ document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
+ document.getElementById('disclaimer').textContent=T('MGM4212 (UPM) coursework prototype. Not an official Global Coffee Resources or Degayo store. Sample prices, no real transactions.','نموذج أولي لمقرر MGM4212 في جامعة بوترا ماليزيا. ليس متجراً رسمياً تابعاً لشركة \u2068Global Coffee Resources\u2069 أو علامة \u2068Degayo\u2069. الأسعار أمثلة ولا توجد معاملات حقيقية.');
+ document.getElementById('nav').setAttribute('aria-label',T('Main menu','القائمة الرئيسية'));
+ document.getElementById('nav').innerHTML=NAV.map(([h,l])=>`<a href="${h}" ${(h==='#/'?route==='/':('#'+route).startsWith(h))?'aria-current="page"':''}>${L(l)}</a>`).join('');
+ const n=S.cart.reduce((a,c)=>a+c.qty,0);
+ const cl=document.getElementById('cartlink');
+ cl.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.8L21 7H7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.8" fill="#fff"/><circle cx="17" cy="20" r="1.8" fill="#fff"/></svg>${T('Cart','السلة')} <b>${n}</b>`;
+ cl.setAttribute('aria-label',T(`Cart, ${n} items`,'السلة، '+(n?arN(n,'منتج واحد','منتجان','منتجات','منتجاً'):'فارغة')));
+ const lb=document.getElementById('langbtn');lb.dataset.lang=S.lang==='ar'?'en':'ar';lb.textContent=S.lang==='ar'?'English':'العربية';lb.setAttribute('lang',S.lang==='ar'?'en':'ar');lb.setAttribute('aria-label',S.lang==='ar'?'Switch to English':'التبديل إلى العربية');
+ const cb=document.getElementById('curbtn');cb.dataset.cur=S.cur==='AED'?'USD':'AED';cb.textContent=S.cur;cb.setAttribute('aria-label',T('Currency: '+S.cur+'. Switch to '+cb.dataset.cur,'العملة: '+S.cur+'. التبديل إلى '+cb.dataset.cur));
+ const wa=document.getElementById('wa');wa.innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" fill="#fff"/><path d="M9 8c0 4 3 7 7 7l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" fill="#25d366"/></svg><span>${T('WhatsApp us','تواصل عبر واتساب')}</span>`;wa.setAttribute('aria-label','WhatsApp');
+ document.getElementById('foot').innerHTML=`
+  <div><h4>Degayo UAE</h4><p>${T('Specialty coffee and Roleaf tea, roasted and packed in Malaysia, delivered across the Emirates.','قهوة مختصة وشاي رولييف، تُحمّص وتُعبأ في ماليزيا، وتُوصل إلى جميع الإمارات.')}</p></div>
+  <div><h4>${T('Shop','المتجر')}</h4><ul><li><a href="#/shop">${T('All products','كل المنتجات')}</a></li><li><a href="#/product/ramadan-box">${T('Ramadan Gift Box','صندوق هدايا رمضان')}</a></li><li><a href="#/trade">${T('For cafés & hotels','للمقاهي والفنادق')}</a></li></ul></div>
+  <div><h4>${T('Help','المساعدة')}</h4><ul><li><a href="#/shipping">${T('Shipping, duty & returns','الشحن والرسوم والإرجاع')}</a></li><li><a href="#/contact">${T('Contact us','اتصل بنا')}</a></li><li><a href="#/privacy">${T('Privacy & security','الخصوصية والأمان')}</a></li><li><button type="button" id="guidebtn2" class="lnk" style="background:none;border:0;padding:0;font:inherit;text-decoration:underline;color:var(--red2)">Mission 2 guide</button></li></ul><p style="margin-top:10px">${T('Support: Mon–Fri, 9am–6pm UAE time (GST)','الدعم: الاثنين–الجمعة، 9 صباحاً–6 مساءً بتوقيت الإمارات')}</p></div>
+  <div><h4>${T('Payment','الدفع')}</h4><div class="pay">${['Visa','Mastercard','Apple Pay','Google Pay'].map(x=>`<span>${x}</span>`).join('')}</div><p style="margin-top:10px">🔒 ${T('Secure payment through a licensed payment gateway (simulated)','دفع آمن عبر بوابة دفع مرخّصة (محاكاة)')}</p></div>
+  <div class="fine" style="grid-column:1/-1">${T('Academic prototype for MGM4212 e-Commerce in International Business, Universiti Putra Malaysia. Degayo and Roleaf are brands of Global Coffee Resources Sdn Bhd; this site is not affiliated and sells nothing. Anything you type is not sent anywhere.','نموذج أكاديمي لمقرر MGM4212 التجارة الإلكترونية في الأعمال الدولية، جامعة بوترا ماليزيا. علامتا Degayo وRoleaf مملوكتان لشركة Global Coffee Resources Sdn Bhd، وهذا الموقع غير تابع لها ولا يبيع شيئاً. لا يتم إرسال أي بيانات تكتبها.')}</div>`;
+}
+
+/* ---------- views ---------- */
+const GRINDS=[{en:'Whole bean',ar:'حبوب كاملة'},{en:'Espresso',ar:'إسبريسو'},{en:'Filter',ar:'فلتر'},{en:'French press',ar:'فرنش بريس'}];
+const CATS={coffee:{en:'Coffee',ar:'قهوة'},tea:{en:'Tea',ar:'شاي'},syrup:{en:'Syrups & sauces',ar:'شراب وصلصات'},equip:{en:'Equipment',ar:'المعدات'},gift:{en:'Gifts',ar:'هدايا'}};
+function roastBar(r){return r?`<span class="meta">${T('Roast','التحميص')}: ${[,T('Light','فاتح'),T('Medium','متوسط'),T('Medium-dark','متوسط إلى داكن')][r]}</span>`:''}
+function card(p){const tr=p.trade;return `<article class="card">
+ <a class="pic" href="#/product/${p.id}" tabindex="-1" aria-hidden="true">${bag(p,130)}</a>
+ <div class="body">
+  <span class="meta">${L(CATS[p.cat])}${p.brand?' · '+esc(p.brand):''}</span>
+  <h3><a href="#/product/${p.id}">${esc(L(p.n))}</a></h3>
+  <div class="meta">${esc(L(p.s))}</div>
+  <div class="row"><span class="price">${tr?`<span style="font-size:15px;color:var(--teal3)">${T('Price on request','السعر عند الطلب')}</span>`:(p.sizes.length>1?T('from ','من '):'')+money(p.price)+(p.was?`<s>${money(p.was)}</s>`:'')}</span>
+  ${tr?`<a class="icon-btn" href="#/trade?item=${p.id}" aria-label="${T('Request a quote for','اطلب عرض سعر لـ')} ${esc(L(p.n))}">${T('Quote','عرض سعر')}</a>`:`<button class="icon-btn" type="button" data-add="${p.id}" aria-label="${T('Add to cart:','أضف إلى السلة:')} ${esc(L(p.n))}">+</button>`}</div>
+ </div></article>`}
+
+function home(){const tileP={coffee:'red-blend',tea:'chava-chai',syrup:'davinci-syrups',equip:'rancilio'};return `
+<section class="hero band"><div class="wrap">
+ <div>
+  <span class="chip">${T('Now delivering to the UAE','نوصل الآن إلى الإمارات')}</span>
+  <h1>${T('Specialty coffee roasted in Malaysia, delivered across the Emirates.','قهوة مختصة محمّصة في ماليزيا، تصلك في جميع أنحاء الإمارات.')}</h1>
+  <p class="lead">${T('Coffee, Roleaf tea and café supplies in dirhams, with import VAT prepaid. Delivered in 4–7 days.','قهوة وشاي رولييف ومستلزمات المقاهي بالدرهم، مع دفع ضريبة الاستيراد مسبقاً. التوصيل خلال 4–7 أيام.')}</p>
+  <div class="ctas" style="align-items:center"><a class="btn" href="#/shop">${T('Shop now','تسوّق الآن')}</a><a class="textlink" href="#/trade">${T('Supplying a café? Get a quote','تدير مقهى؟ اطلب عرض سعر')} ${S.lang==='ar'?'←':'→'}</a></div>
+ </div>
+ <div>${hero()}</div>
+</div></section>
+<section class="band" style="padding-bottom:8px"><div class="wrap">
+ <div class="tiles">${['coffee','tea','syrup','equip'].map(c=>`<a class="tile" href="#/shop?cat=${c}">${bag(byId[tileP[c]],86)}<span>${L(CATS[c])}</span><small>${P.filter(p=>p.cat===c).length} ${T('items','منتجات')}${c==='equip'?' · '+T('by quote','بعرض سعر'):''}</small></a>`).join('')}</div>
+</div></section>
+<section class="band"><div class="wrap">
+ <div class="sec-head"><div><h2>${T('Most ordered','الأكثر طلباً')}</h2></div><a class="textlink" href="#/shop">${T('See all','عرض الكل')}</a></div>
+ <div class="grid">${P.filter(p=>p.best).map(card).join('')}</div>
+</div></section>
+<section class="trust band" style="padding-block:22px"><div class="wrap" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+ <div>${ico.fresh}<span>${T('Roasted in Malaysia, roast date on the bag','محمّصة في ماليزيا، وتاريخ التحميص على الكيس')}</span></div>
+ <div>${ico.ship}<span>${T('4–7 working days to all 7 emirates','4–7 أيام عمل إلى الإمارات السبع')}</span></div>
+ <div>${ico.tax}<span>${T('Import VAT prepaid, nothing to pay on arrival','ضريبة الاستيراد مدفوعة مسبقاً، لا دفع عند الوصول')}</span></div>
+</div></section>
+<section class="gift band"><div class="wrap split">
+ <div><span class="chip" style="background:#fff;color:#2a1a14">${T('Seasonal','موسمي')}</span><h2>${T('Gifts for Ramadan and Eid visits','هدايا لزيارات رمضان والعيد')}</h2><p>${T('Coffee, chai and drip bags with a card in Arabic or English. Order early: delivery takes 4–7 working days.','قهوة وشاي وأكياس تقطير مع بطاقة بالعربية أو الإنجليزية. اطلب مبكراً: التوصيل يستغرق 4–7 أيام عمل.')}</p><a class="btn" href="#/product/ramadan-box">${T('See the gift box','شاهد صندوق الهدايا')}</a></div>
+ <div style="text-align:center">${bag(byId['ramadan-box'],220)}</div>
+</div></section>
+<section class="band" style="background:var(--teal2)"><div class="wrap split">
+ <div><h2>${T('One supplier for your café','مورّد واحد لمقهاك')}</h2><p>${T('Beans, Roleaf tea, syrups, machines, grinders and barista training. Tell us what you need and we send one quote.','حبوب وشاي رولييف وشراب وآلات ومطاحن وتدريب باريستا. أخبرنا بما تحتاجه ونرسل لك عرض سعر واحد.')}</p><a class="btn b" href="#/trade">${T('Get a trade quote','اطلب عرضاً تجارياً')}</a></div>
+ <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">${['rancilio','mahlkonig','davinci-syrups'].map(i=>bag(byId[i],120)).join('')}</div>
+</div></section>`}
+
+function shop(){
+ const rq=new URLSearchParams((location.hash.split('?')[1])||'').get('roast');
+ const norm=x=>x.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
+ const list=P.filter(p=>(S.cat==='all'||p.cat===S.cat)&&(!rq||p.roast===+rq)&&(!S.q||norm([p.n.en,p.n.ar,p.s.en,p.s.ar,p.d.en,p.d.ar,CATS[p.cat].en,CATS[p.cat].ar,...p.notes.flatMap(x=>[x.en,x.ar])].join(' ')).includes(norm(S.q))));
+ return `<section class="band"><div class="wrap">
+ <h1>${T('Shop coffee & tea','تسوّق القهوة والشاي')}</h1>
+ <p class="meta">${S.cur==='AED'?T('Prices in UAE dirhams (AED)','الأسعار بالدرهم الإماراتي'):T('Prices in US dollars (AED is pegged at 3.6725)','الأسعار بالدولار الأمريكي (الدرهم مربوط عند 3.6725)')} · ${T('import VAT & any duty prepaid','ضريبة الاستيراد وأي رسوم مدفوعة مسبقاً')}</p>
+ <div class="filters"><input id="q" type="search" value="${esc(S.q)}" placeholder="${T('Search coffee, tea, flavours…','ابحث عن قهوة، شاي، نكهات…')}" aria-label="${T('Search products','ابحث في المنتجات')}">
+  ${[['all',T('All','الكل')],...Object.entries(CATS).map(([k,v])=>[k,L(v)])].map(([k,l])=>`<button class="pill" type="button" data-cat="${k}" aria-pressed="${S.cat===k}">${l}</button>`).join('')}</div>
+ ${rq?`<p><span class="tag">${T('Roast','التحميص')}: ${[,,T('Medium','متوسط'),T('Medium-dark','متوسط إلى داكن')][+rq]}</span> <a href="#/shop">${T('Clear','إلغاء')}</a></p>`:''}
+ <p class="meta" aria-live="polite">${T(list.length+' products',list.length?arN(list.length,'منتج واحد','منتجان','منتجات','منتجاً'):'لا توجد منتجات')}</p>
+ ${list.length?`<div class="grid">${list.map(card).join('')}</div>`:`<div class="empty">${T('Nothing matches. Try another word or clear the filters.','لا توجد نتائج. جرّب كلمة أخرى أو ألغِ الفلاتر.')}<br><br><button class="btn ghost" type="button" data-reset>${T('Clear filters','إلغاء الفلاتر')}</button></div>`}
+ </div></section>`}
+
+let qty=1;
+function product(id){const p=byId[id];if(!p)return notFound();
+ if(p.trade)return tradeProduct(p);
+ const s=Math.min(S.size,p.sizes.length-1);
+ const rel=P.filter(x=>x.id!==id&&(x.cat===p.cat||x.best)).slice(0,4);
+ const brew=p.cat==='tea'?[T('Use 1 pyramid bag or 3 g of leaves per 250 ml cup.','استخدم كيساً هرمياً واحداً أو 3 غ من الأوراق لكل كوب 250 مل.'),p.id==='matcha'?T('Whisk 2 g with 60 ml of 80°C water, then add cold milk and ice.','اخفق 2 غ مع 60 مل من الماء على 80 درجة، ثم أضف الحليب البارد والثلج.'):T('Steep 2–3 minutes (green tea at 80°C, black tea at 95°C).','انقعه 2–3 دقائق (الشاي الأخضر على 80 درجة، والأسود على 95 درجة).'),T('Remove the bag and enjoy. Add milk to black tea if you like.','أزل الكيس واستمتع. أضف الحليب للشاي الأسود إن أحببت.')]
+  :[T('Espresso: 18 g coffee for 36 g in the cup, 25–30 seconds.','إسبريسو: 18 غ قهوة لـ 36 غ في الكوب، خلال 25–30 ثانية.'),T('Pour-over: 15 g for 250 ml water at about 92°C.','التقطير: 15 غ لكل 250 مل ماء على حوالي 92 درجة.'),T('Keep the bag closed, away from heat and sunlight.','أبقِ الكيس مغلقاً بعيداً عن الحرارة والشمس.')];
+ return `<section class="band"><div class="wrap">
+ <div class="crumbs"><a href="#/">${T('Home','الرئيسية')}</a> ${S.lang==='ar'?'‹':'›'} <a href="#/shop">${T('Shop','المتجر')}</a> ${S.lang==='ar'?'‹':'›'} ${esc(L(p.n))}</div>
+ <div class="pd"><div class="art">${bag(p,300)}</div>
+ <div>
+  <div class="row">${p.best?`<span class="tag g">${T('Popular','الأكثر طلباً')}</span>`:''}<span class="tag">${T('Packed in Malaysia','معبأ في ماليزيا')}</span></div>
+  <h1 style="margin-top:10px">${esc(L(p.n))}</h1>
+  <p class="price" style="font-size:28px" id="pprice">${money(p.sizes[s][1])}${p.was?`<s>${money(p.was)}</s>`:''}</p>
+  <p class="meta">${T('Includes estimated UAE import VAT and any duty, prepaid through the courier (DDP). Free standard shipping from','يشمل ضريبة الاستيراد الإماراتية المقدّرة وأي رسوم جمركية، تُدفع مسبقاً عبر شركة الشحن (DDP). شحن عادي مجاني من')} ${money(FREE_SHIP)}.</p>
+  <p>${esc(L(p.d))}</p>
+  ${p.sizes.length>1?`<p style="margin:0;font-weight:700">${T('Size','الحجم')}</p><div class="opts" role="group" aria-label="${T('Size','الحجم')}">${p.sizes.map(([n,pr],i)=>`<button type="button" data-size="${i}" aria-pressed="${i===s}"><bdi>${esc(n)}</bdi> · <bdi>${money(pr)}</bdi></button>`).join('')}</div>`:''}
+  ${p.cat==='coffee'&&p.id!=='drip-bags'?`<p style="margin:10px 0 0;font-weight:700" id="glbl">${T('Grind','الطحن')}</p><div class="opts" role="group" aria-labelledby="glbl">${GRINDS.map((g,i)=>`<button type="button" data-grind="${i}" aria-pressed="${i===S.grind}">${L(g)}</button>`).join('')}</div>`:''}
+  <div class="row" style="margin:16px 0">
+   <div class="qty"><button type="button" id="qm" aria-label="${T('Decrease quantity','إنقاص الكمية')}">−</button><output id="qv" aria-live="polite">${qty}</output><button type="button" id="qp" aria-label="${T('Increase quantity','زيادة الكمية')}">+</button></div>
+   <button class="btn" type="button" id="addp" data-id="${p.id}">${T('Add to cart','أضف إلى السلة')}</button>
+  </div>
+  <div class="facts">
+   <div>${T('Tasting notes','النكهات')}<b>${p.notes.map(L).join(' · ')}</b></div>
+   <div>${T('Type','النوع')}<b>${p.cat==='coffee'?(p.id==='drip-bags'?T('Ground coffee in drip bags','قهوة مطحونة في أكياس تقطير'):T('Whole beans or ground for you','حبوب كاملة أو مطحونة حسب اختيارك')):p.cat==='tea'?T('Tea','شاي'):T('Gift box','صندوق هدايا')}</b></div>
+   ${p.roast&&p.cat==='coffee'?`<div>${T('Roast','التحميص')}<b>${[,T('Light','فاتح'),T('Medium','متوسط'),T('Medium-dark','متوسط إلى داكن')][p.roast]}</b></div>`:''}
+   <div>${T('Delivery','التوصيل')}<b>${T('4–7 working days, all emirates','4–7 أيام عمل، كل الإمارات')}</b></div>
+   <div>${T('Halal','الحلال')}<b>${T('Certificate details shown before launch','تفاصيل الشهادة تُعرض قبل الإطلاق')}</b></div>
+   <div>${T('Label','الملصق')}<b>${T('Arabic and English (planned for UAE)','بالعربية والإنجليزية (مخطط للإمارات)')}</b></div>
+  </div>
+  <h3>${p.cat==='gift'?T("What's inside",'محتويات الصندوق'):T('How to brew','طريقة التحضير')}</h3>
+  ${p.cat==='gift'?`<ul><li>Signature Red Blend 250 g</li><li>Roleaf Chava Chai (15)</li><li>Brew At Home Drip Bags (10)</li><li>${T('Printed card in Arabic or English','بطاقة مطبوعة بالعربية أو الإنجليزية')}</li></ul>`:`<ol>${brew.map(b=>`<li>${b}</li>`).join('')}</ol>`}
+  <div class="callout">${T('Questions about grind size, caffeine or allergens? ','أسئلة عن درجة الطحن أو الكافيين أو الحساسية؟ ')}<a href="#/contact">${T('Ask us on WhatsApp or the form','اسألنا عبر واتساب أو النموذج')}</a>.</div>
+ </div></div>
+ <h2 style="margin-top:40px">${T('You may also like','قد يعجبك أيضاً')}</h2>
+ <div class="grid">${rel.map(card).join('')}</div>
+ </div></section>`}
+
+function tradeProduct(p){const rel=P.filter(x=>x.id!==p.id&&x.cat===p.cat).slice(0,4);return `<section class="band"><div class="wrap">
+ <div class="crumbs"><a href="#/">${T('Home','الرئيسية')}</a> ${S.lang==='ar'?'‹':'›'} <a href="#/shop">${T('Shop','المتجر')}</a> ${S.lang==='ar'?'‹':'›'} ${esc(L(p.n))}</div>
+ <div class="pd"><div class="art" style="background:var(--teal2)">${bag(p,280)}</div>
+ <div>
+  <span class="tag" style="background:var(--teal3);color:#fff">${T('For cafés, hotels and offices','للمقاهي والفنادق والمكاتب')}</span>
+  <h1 style="margin-top:10px">${esc(L(p.n))}</h1>
+  <p class="price" style="color:var(--teal3)">${T('Price on request','السعر عند الطلب')}</p>
+  <p>${esc(L(p.d))}</p>
+  <div class="facts">
+   <div>${T('Brand','العلامة')}<b>${esc(p.brand)}</b></div>
+   <div>${T('How to buy','طريقة الشراء')}<b>${T('Trade quote within 2 working days','عرض سعر تجاري خلال يومي عمل')}</b></div>
+   <div>${T('Can be bundled with','يمكن دمجه مع')}<b>${T('Beans, tea, syrups, setup, training','الحبوب والشاي والشراب والتركيب والتدريب')}</b></div>
+   <div>${T('UAE availability','التوفر في الإمارات')}<b>${T('Confirmed in your quote','يُؤكَّد في عرض السعر')}</b></div>
+  </div>
+  <a class="btn" href="#/trade?item=${p.id}">${T('Request a quote','اطلب عرض سعر')}</a>
+  <p class="meta" style="margin-top:12px">${T("Some brands already have their own UAE distributors, so supply depends on the brand's local arrangements.",'بعض العلامات لديها موزعون في الإمارات، لذلك يعتمد التوريد على ترتيبات العلامة المحلية.')}</p>
+ </div></div>
+ ${rel.length?`<h2 style="margin-top:40px">${T('More for cafés','المزيد للمقاهي')}</h2><div class="grid">${rel.map(card).join('')}</div>`:''}
+ </div></section>`}
+
+function totals(){const sub=S.cart.reduce((a,c)=>a+itemPrice(c)*c.qty,0);
+ const gift=S.cart.some(c=>c.id==='ramadan-box');
+ let ship=S.cart.length?SHIP[S.ship].fee:0;if(S.ship==='std'&&(sub>=FREE_SHIP||gift))ship=0;
+ return {sub,ship,total:sub+ship,vat:(sub+ship)-(sub+ship)/1.05}}
+
+function cartView(){
+ if(!S.cart.length)return `<section class="band"><div class="wrap empty"><h1>${T('Your cart is empty','سلتك فارغة')}</h1><p>${T('Start with a bag of our Signature Red Blend.','ابدأ بكيس من الخلطة الحمراء المميزة.')}</p><a class="btn" href="#/shop">${T('Shop now','تسوّق الآن')}</a></div></section>`;
+ const t=totals();const left=Math.max(0,FREE_SHIP-t.sub);const freeGift=S.cart.some(c=>c.id==='ramadan-box');
+ return `<section class="band"><div class="wrap"><h1>${T('Cart','السلة')}</h1><div class="two">
+ <div>${S.cart.map((c,i)=>{const p=byId[c.id];return `<div class="line"><div class="mini">${bag(p,64)}</div>
+  <div><b>${esc(L(p.n))}</b><div class="meta"><bdi>${esc(p.sizes[c.s||0][0])}</bdi>${c.g?' · '+L(GRINDS[c.g]):''} · <bdi>${money(itemPrice(c))}</bdi></div>
+  <div class="row" style="margin-top:6px"><div class="qty"><button type="button" data-dec="${i}" aria-label="${T('Decrease quantity','إنقاص الكمية')}">−</button><output>${c.qty}</output><button type="button" data-inc="${i}" aria-label="${T('Increase quantity','زيادة الكمية')}">+</button></div>
+  <button type="button" class="btn ghost" style="min-height:44px;padding:8px 12px;font-size:14px" data-del="${i}">${T('Remove','إزالة')}</button></div></div>
+  <b>${money(itemPrice(c)*c.qty)}</b></div>`}).join('')}
+  <p style="margin-top:16px"><a href="#/shop">${S.lang==='ar'?'→':'←'} ${T('Keep shopping','متابعة التسوق')}</a></p></div>
+ <aside class="sum"><h3>${T('Summary','الملخص')}</h3>
+  ${left>0&&!freeGift?`<div class="callout g">${T('Add','أضف')} <b>${money(left)}</b> ${T('more for free standard shipping.','للحصول على شحن عادي مجاني.')}<div class="prog"><i style="width:${Math.min(100,t.sub/FREE_SHIP*100)}%"></i></div></div>`:`<div class="callout g">✓ ${T('Free standard shipping','شحن عادي مجاني')}</div>`}
+  <dl><dt>${T('Subtotal','المجموع الفرعي')}</dt><dd>${money(t.sub)}</dd>
+  <dt>${S.ship==='std'?T('Shipping (standard, 4–7 days)','الشحن (عادي، 4–7 أيام)'):T('Shipping (express, 2–3 days)','الشحن (سريع، 2–3 أيام)')}</dt><dd>${t.ship?money(t.ship):T('Free','مجاني')}</dd>
+  <dt>${T('Est. import VAT & any duty, prepaid (DDP)','ضريبة الاستيراد المقدّرة وأي رسوم، مدفوعة مسبقاً')}</dt><dd>${T('Included','مشمولة')}</dd>
+  <dt class="tot">${T('Total','الإجمالي')}</dt><dd class="tot">${money(t.total)}</dd></dl>
+  <a class="btn" style="width:100%" href="#/checkout">${T('Go to checkout','إتمام الطلب')}</a>
+  <p class="meta" style="margin-top:10px">🔒 ${T('Secure checkout. Nothing extra to pay on delivery.','دفع آمن. لا مبالغ إضافية عند التوصيل.')}</p>
+ </aside></div></div></section>`}
+
+const PAYS=[['card',{en:'Credit / debit card',ar:'بطاقة ائتمان / خصم'},{en:"Visa, Mastercard, on the payment gateway's secure page, with 3-D Secure",ar:'فيزا وماستركارد عبر صفحة بوابة الدفع الآمنة مع التحقق ثلاثي الأبعاد'}],
+ ['apple',{en:'Apple Pay',ar:'Apple Pay'},{en:'Confirm with Face ID or Touch ID',ar:'تأكيد ببصمة الوجه أو الإصبع'}],
+ ['google',{en:'Google Pay',ar:'Google Pay'},{en:'Confirm on your phone',ar:'تأكيد على هاتفك'}],
+ ['tabby',{en:'Tabby: pay in 4 (planned, phase 2)',ar:'تابي: الدفع على 4 دفعات (مرحلة لاحقة)'},{en:'Not available yet: may need a UAE company',ar:'غير متاح حالياً: قد يتطلب شركة في الإمارات'}]];
+function payNote(){return {card:T("You will go to the payment gateway's own page. This shop never sees or stores your card number.",'سيتم تحويلك إلى صفحة بوابة الدفع. هذا المتجر لا يرى رقم بطاقتك ولا يخزنه.'),apple:T('An Apple Pay sheet opens on your device.','تظهر نافذة Apple Pay على جهازك.'),google:T('A Google Pay sheet opens on your phone.','تظهر نافذة Google Pay على هاتفك.'),tabby:T("You will go to Tabby's page to split the total into 4 payments.",'سيتم تحويلك إلى صفحة تابي لتقسيم المبلغ على 4 دفعات.')}[S.pay]}
+
+function checkout(){
+ if(!S.cart.length){location.hash='#/cart';return ''}
+ const t=totals();const a=S.addr||{};
+ const steps=[T('Address','العنوان'),T('Delivery','التوصيل'),T('Payment','الدفع')];
+ let body='';
+ if(S.step===1)body=`<form id="f1" novalidate><h2>${T('Delivery address','عنوان التوصيل')}</h2>
+  <div class="callout">${T('This is a simulation. Do not enter real personal data.','هذه محاكاة. لا تُدخل بيانات شخصية حقيقية.')} <button type="button" class="btn ghost" id="sample" style="min-height:40px;padding:6px 12px;font-size:14px;margin-inline-start:6px">${T('Fill sample data','تعبئة بيانات تجريبية')}</button></div>
+  <div class="cols2">
+   <div class="f"><label for="fn">${T('Full name','الاسم الكامل')}</label><input id="fn" autocomplete="off" value="${esc(a.fn||'')}"><span class="err" id="e-fn"></span></div>
+   <div class="f"><label for="ph">${T('Mobile (UAE)','الجوال (الإمارات)')}</label><input id="ph" inputmode="tel" dir="ltr" autocomplete="off" placeholder="+971 5x xxx xxxx" value="${esc(a.ph||'')}"><span class="err" id="e-ph"></span></div>
+  </div>
+  <div class="f"><label for="em">${T('Email','البريد الإلكتروني')}</label><input id="em" type="email" dir="ltr" autocomplete="off" value="${esc(a.em||'')}"><span class="err" id="e-em"></span></div>
+  <div class="cols2">
+   <div class="f"><label for="pv">${T('Emirate','الإمارة')}</label><select id="pv">${['',...EMIRATES].map(x=>`<option value="${x}" ${a.pv===x?'selected':''}>${x?em(x):T('Choose emirate','اختر الإمارة')}</option>`).join('')}</select><span class="err" id="e-pv"></span></div>
+   <div class="f"><label for="ar">${T('Area / community','المنطقة / الحي')}</label><input id="ar" autocomplete="off" value="${esc(a.ar||'')}" placeholder="${T('e.g. Business Bay','مثال: الخليج التجاري')}"><span class="err" id="e-ar"></span></div>
+  </div>
+  <div class="f"><label for="ad">${T('Building / villa, street, flat number','المبنى / الفيلا، الشارع، رقم الشقة')}</label><input id="ad" autocomplete="off" value="${esc(a.ad||'')}"><span class="err" id="e-ad"></span></div>
+  <div class="f"><label for="mk">${T('Makani number (optional, Dubai)','رقم مكاني (اختياري، دبي)')}</label><input id="mk" inputmode="numeric" dir="ltr" maxlength="11" autocomplete="off" value="${esc(a.mk||'')}"><span class="meta">${T('Helps the courier find you. UAE addresses have no postcode.','يساعد المندوب في الوصول إليك. لا توجد رموز بريدية في الإمارات.')}</span></div>
+  ${S.cart.some(c=>c.id==='ramadan-box')?`<fieldset style="border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px"><legend style="font-weight:700;font-size:14px">${T('Gift card','بطاقة الهدية')}</legend><label class="row"><input type="radio" name="gl" value="ar" ${S.giftLang==='ar'?'checked':''} style="width:20px;height:20px;min-height:0"> العربية</label><label class="row"><input type="radio" name="gl" value="en" ${S.giftLang==='en'?'checked':''} style="width:20px;height:20px;min-height:0"> English</label><div class="f" style="margin:8px 0 0"><label for="gm">${T('Gift message (optional)','رسالة الهدية (اختياري)')}</label><input id="gm" maxlength="120" autocomplete="off" value="${esc(a.gm||'')}" placeholder="${T('e.g. Ramadan Kareem!','مثال: رمضان كريم!')}"></div></fieldset>`:''}
+  <div class="f"><label for="nt">${T('Order note (optional)','ملاحظة الطلب (اختياري)')}</label><textarea id="nt" style="min-height:70px" placeholder="${T('e.g. call before delivery','مثال: اتصل قبل التوصيل')}">${esc(a.nt||'')}</textarea></div>
+  <button class="btn" type="submit">${T('Continue','متابعة')}</button></form>`;
+ if(S.step===2){const ok=S.addr&&EXP_OK.includes(S.addr.pv);body=`<h2>${T('Choose delivery','اختر التوصيل')}</h2>
+  <label class="opt"><input type="radio" name="ship" value="std" ${S.ship==='std'?'checked':''}><span><b>${T('Standard international','دولي عادي')}</b><small>${T('4–7 working days to','4–7 أيام عمل إلى')} ${esc(em(S.addr.pv))} · ${T('tracked from Malaysia','تتبع من ماليزيا')}</small></span><b>${t.sub>=FREE_SHIP||S.cart.some(c=>c.id==='ramadan-box')?T('Free','مجاني'):money(SHIP.std.fee)}</b></label>
+  <label class="opt" ${ok?'':'style="opacity:.5;cursor:not-allowed"'}><input type="radio" name="ship" value="exp" ${S.ship==='exp'?'checked':''} ${ok?'':'disabled'}><span><b>${T('Express','سريع')}</b><small>${T('2–3 working days · Dubai, Abu Dhabi and Sharjah only','2–3 أيام عمل · دبي وأبوظبي والشارقة فقط')}</small></span><b>${money(SHIP.exp.fee)}</b></label>
+  <div class="callout">${T('Import VAT and any duty are prepaid through the courier (DDP), so there is nothing to pay when the parcel arrives. Cash on delivery is not available for international orders.','تُدفع ضريبة الاستيراد وأي رسوم مسبقاً عبر شركة الشحن (DDP)، فلا تدفع شيئاً عند وصول الطرد. الدفع عند الاستلام غير متاح للطلبات الدولية.')}</div>
+  <div class="row"><button class="btn ghost" type="button" data-step="1">${T('Back','رجوع')}</button><button class="btn" type="button" data-step="3">${T('Continue to payment','متابعة إلى الدفع')}</button></div>`}
+ if(S.step===3)body=`<h2>${T('Payment method','طريقة الدفع')}</h2>
+  ${PAYS.map(([k,n,d])=>`<label class="opt" ${k==='tabby'?'style="opacity:.55;cursor:not-allowed"':''}><input type="radio" name="pay" value="${k}" ${S.pay===k?'checked':''} ${k==='tabby'?'disabled':''}><span><b>${L(n)}</b><small>${L(d)}</small></span><span class="tag">${k==='tabby'?T('Later','لاحقاً'):T('Demo','تجريبي')}</span></label>`).join('')}
+  <div class="callout" id="paynote">${payNote()}</div>
+  <div class="callout g">🔒 ${T('Encrypted connection (HTTPS/TLS). Payments are handled by a PCI DSS-compliant gateway; this shop never stores card data. Cards use 3-D Secure.','اتصال مشفر (HTTPS/TLS). تُعالج المدفوعات عبر بوابة معتمدة بمعيار PCI DSS، ولا يخزن المتجر بيانات البطاقات. تستخدم البطاقات التحقق ثلاثي الأبعاد.')}</div>
+  <label class="row" style="margin:12px 0;align-items:flex-start"><input type="checkbox" id="agree" style="width:20px;height:20px;accent-color:var(--red);margin-top:3px"> <span>${T('I agree that my data is processed and sent to Malaysia to fulfil this order, as set out in the','أوافق على معالجة بياناتي وإرسالها إلى ماليزيا لتنفيذ هذا الطلب، كما هو موضح في')} <a href="#/privacy">${T('Privacy Policy','سياسة الخصوصية')}</a>.</span></label>
+  <span class="err" id="e-agree"></span>
+  <div class="row"><button class="btn ghost" type="button" data-step="2">${T('Back','رجوع')}</button><button class="btn" type="button" id="place">${T('Pay','ادفع')} ${money(t.total)} (${T('demo','تجريبي')})</button></div>`;
+ return `<section class="band"><div class="wrap"><h1>${T('Checkout','إتمام الطلب')}</h1>
+  <div class="stepper">${steps.map((x,i)=>`<span ${i+1===S.step?'aria-current="step"':''} class="${i+1<S.step?'done':i+1===S.step?'on':''}">${i+1}. ${x}</span>`).join('')}</div>
+  <div class="two"><div>${body}</div>
+  <aside class="sum"><h3>${T('Your order','طلبك')}</h3>
+   ${S.cart.map(c=>`<div class="row" style="justify-content:space-between;margin-bottom:6px"><span>${c.qty}× ${esc(L(byId[c.id].n))} <span class="meta"><bdi>${esc(byId[c.id].sizes[c.s||0][0])}</bdi></span></span><b>${money(itemPrice(c)*c.qty)}</b></div>`).join('')}
+   <dl style="margin-top:12px"><dt>${T('Subtotal','المجموع الفرعي')}</dt><dd>${money(t.sub)}</dd><dt>${T('Shipping','الشحن')}</dt><dd>${t.ship?money(t.ship):T('Free','مجاني')}</dd><dt>${T('Import VAT & duty (DDP)','ضريبة الاستيراد والرسوم')}</dt><dd>${T('Included','مشمولة')}</dd><dt class="tot">${T('Total','الإجمالي')}</dt><dd class="tot">${money(t.total)}</dd></dl>
+   ${S.addr?`<p class="meta">${T('Ship to','الشحن إلى')}: ${esc(S.addr.fn)}, ${esc(S.addr.ar)}, ${esc(em(S.addr.pv))}</p>`:''}
+  </aside></div></div></section>`}
+
+function order(no){const o=JSON.parse(sessionStorage.getItem('dg_order')||'null');if(!o||o.no!==no)return notFound();
+ return `<section class="band"><div class="wrap" style="max-width:760px;text-align:center">
+ <svg width="88" height="88" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="44" fill="#5e8b4f"/><path d="M26 46l13 13 25-27" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <h1 style="margin-top:12px">${T('Thank you! Your order is in.','شكراً لك! تم استلام طلبك.')}</h1>
+ <p>${T('Order','رقم الطلب')} <b dir="ltr">${esc(o.no)}</b> · ${T('Total','الإجمالي')} <b>${money(o.total)}</b> · ${esc(o.payName)}</p>
+ <p class="meta">${T('Simulation: no real payment was taken. A confirmation and tracking link would be sent by email and WhatsApp.','محاكاة: لم يتم خصم أي مبلغ. سيتم إرسال التأكيد ورابط التتبع عبر البريد وواتساب.')}</p>
+ <div class="track">${[[T('Roasted & packed in Shah Alam','التحميص والتعبئة في شاه علم'),T('Day 1–2','اليوم 1–2')],[T('Flight to the UAE','الشحن الجوي إلى الإمارات'),T('Day 2–3','اليوم 2–3')],[T('UAE customs (prepaid)','الجمارك الإماراتية (مدفوعة مسبقاً)'),T('Day 3–5','اليوم 3–5')],[T('Delivered to you','التوصيل إليك'),T('Day 4–7','اليوم 4–7')]].map(([a,b],i)=>`<div class="${i===0?'on':''}">${a}<br><span class="meta">${b}</span></div>`).join('')}</div>
+ <div class="row" style="justify-content:center"><a class="btn" href="#/shop">${T('Shop again','تسوّق مجدداً')}</a><a class="btn ghost" href="#/contact">${T('Need help?','تحتاج مساعدة؟')}</a></div>
+ </div></section>`}
+
+function trade(){const it=byId[new URLSearchParams(location.hash.split('?')[1]||'').get('item')];const pre=it?(it.cat==='syrup'?3:it.id==='barista-training'?5:it.cat==='equip'?4:it.cat==='tea'?2:0):-1;return `<section class="band"><div class="wrap two">
+ <div><h1>${T('For cafés, hotels and offices','للمقاهي والفنادق والمكاتب')}</h1>${it?`<p class="callout" style="background:var(--teal2)">${T('Quote for','عرض سعر لـ')}: <b>${esc(L(it.n))}</b></p>`:''}
+ <p class="lead">${T('Tell us what you serve and we reply within 2 working days with a quote and free samples for qualifying businesses.','أخبرنا بما تقدمه وسنرد خلال يومي عمل بعرض سعر وعينات مجانية للأعمال المؤهلة.')}</p>
+ <form id="tf" novalidate>
+  <div class="cols2"><div class="f"><label for="tb">${T('Business name','اسم النشاط التجاري')}</label><input id="tb" autocomplete="off"><span class="err" id="e-tb"></span></div>
+  <div class="f"><label for="tt">${T('Type of business','نوع النشاط')}</label><select id="tt"><option>${T('Café','مقهى')}</option><option>${T('Hotel','فندق')}</option><option>${T('Restaurant','مطعم')}</option><option>${T('Office','مكتب')}</option><option>${T('Retailer','متجر تجزئة')}</option></select></div></div>
+  <div class="cols2"><div class="f"><label for="te">${T('Emirate','الإمارة')}</label><select id="te">${EMIRATES.map(x=>`<option value="${x}">${em(x)}</option>`).join('')}</select></div>
+  <div class="f"><label for="to">${T('Number of outlets','عدد الفروع')}</label><input id="to" type="number" min="1" inputmode="numeric" value="1"></div></div>
+  <fieldset style="border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px"><legend style="font-weight:700;font-size:14px">${T('Interested in','مهتم بـ')}</legend>
+   ${[T('Wholesale coffee beans','حبوب قهوة بالجملة'),T('Private-label roasting','تحميص بعلامتك الخاصة'),T('Roleaf tea','شاي رولييف'),T('Syrups & sauces','الشراب والصلصات'),T('Espresso machines & grinders','آلات الإسبريسو والمطاحن'),T('Setup & barista training','التركيب وتدريب الباريستا')].map((x,i)=>`<label class="row" style="margin:6px 0"><input type="checkbox" id="ti${i}" ${i===pre?'checked':''} style="width:20px;height:20px;accent-color:var(--red)"> ${x}</label>`).join('')}
+  </fieldset>
+  <div class="f"><label for="tm">${T('Monthly coffee use (approx.)','الاستهلاك الشهري للقهوة (تقريباً)')}</label><select id="tm"><option>${T('Under 10 kg','أقل من 10 كغ')}</option><option>10–50 ${T('kg','كغ')}</option><option>${T('Over 50 kg','أكثر من 50 كغ')}</option></select></div>
+  <div class="f"><label for="tc">${T('Work email','البريد الإلكتروني للعمل')}</label><input id="tc" type="email" dir="ltr" autocomplete="off"><span class="err" id="e-tc"></span></div>
+  <button class="btn" type="submit">${T('Send enquiry (demo)','أرسل الاستفسار (تجريبي)')}</button>
+  <p class="meta" style="margin-top:8px">${T('Demo form: nothing is sent.','نموذج تجريبي: لا يتم إرسال أي شيء.')}</p>
+ </form></div>
+ <aside class="sum"><h3>${T('What our parent company offers in Malaysia','ما تقدمه شركتنا الأم في ماليزيا')}</h3>
+  <ul style="padding-inline-start:20px"><li>${T('Coffee, tea, syrups and sauces for food service, including DaVinci Gourmet','القهوة والشاي والشراب والصلصات لقطاع الضيافة، ومنها دافنشي غورميه')}</li><li>${T('Machines and grinders such as Rancilio, Dalla Corte and Mahlkönig','آلات ومطاحن مثل رانشيليو ودالا كورتي ومالكونيغ')}</li><li>${T('Contract roasting (private label)','التحميص التعاقدي (علامة خاصة)')}</li><li>${T('Machine sourcing, setup and after-sales care','توريد الآلات وتركيبها وخدمة ما بعد البيع')}</li><li>${T('Barista training and menu consulting','تدريب الباريستا واستشارات القوائم')}</li></ul>
+  <p class="meta">${T('Machine service in the UAE would need a local partner. Ask us what is available.','خدمة الآلات في الإمارات تتطلب شريكاً محلياً. اسألنا عن المتاح.')}</p>
+ </aside></div></section>`}
+
+function shipping(){return `<section class="band"><div class="wrap" style="max-width:900px">
+ <h1>${T('Shipping & FAQ','الشحن والأسئلة الشائعة')}</h1>
+ <p>${T('Orders are packed in Shah Alam, Malaysia, and flown to the UAE. Prices include estimated import VAT and any duty, prepaid through the courier.','تُعبأ الطلبات في شاه علم بماليزيا وتُشحن جواً إلى الإمارات. الأسعار تشمل ضريبة الاستيراد المقدّرة وأي رسوم، مدفوعة مسبقاً عبر شركة الشحن.')}</p>
+ <div class="tbl"><table><thead><tr><th>${T('Service','الخدمة')}</th><th>${T('Time','المدة')}</th><th>${T('Cost','التكلفة')}</th><th>${T('Where','المناطق')}</th></tr></thead><tbody>
+ <tr><td>${T('Standard international','دولي عادي')}</td><td>${T('4–7 working days','4–7 أيام عمل')}</td><td>${money(SHIP.std.fee)}<br><span class="meta">${T('Free from','مجاني من')} ${money(FREE_SHIP)}</span></td><td>${T('All 7 emirates','الإمارات السبع')}</td></tr>
+ <tr><td>${T('Express','سريع')}</td><td>${T('2–3 working days','2–3 أيام عمل')}</td><td>${money(SHIP.exp.fee)}</td><td>${T('Dubai, Abu Dhabi, Sharjah','دبي، أبوظبي، الشارقة')}</td></tr>
+ </tbody></table></div>
+ <p class="meta" style="margin-top:8px">${T('Rates and times are prototype samples. Working days are Monday to Friday.','الأسعار والمدد أمثلة للنموذج. أيام العمل من الاثنين إلى الجمعة.')}</p>
+ <h2 style="margin-top:28px">${T('Questions','أسئلة')}</h2>
+ ${[[T('Will I pay anything when the parcel arrives?','هل سأدفع شيئاً عند وصول الطرد؟'),T('No. We ship DDP (Delivered Duty Paid): import VAT and any duty are prepaid and already in the price.','لا. نشحن بنظام DDP: ضريبة الاستيراد وأي رسوم مدفوعة مسبقاً ومشمولة في السعر.')],
+  [T('How fresh is the coffee?','ما مدى طزاجة القهوة؟'),T('The plan is to ship soon after roasting and print the roast date on every bag, so you can always check.','الخطة هي الشحن بعد التحميص بوقت قصير وطباعة تاريخ التحميص على كل كيس لتتحقق منه دائماً.')],
+  [T('Is it halal?','هل المنتج حلال؟'),T('Coffee beans and tea leaves are plant products. Halal certificate details will be shown here before launch.','حبوب القهوة وأوراق الشاي منتجات نباتية. ستُعرض تفاصيل شهادة الحلال هنا قبل الإطلاق.')],
+  [T('Can I pay cash on delivery?','هل يمكن الدفع عند الاستلام؟'),T('Not for international orders. Apple Pay, Google Pay and cards confirm instantly. Pay-in-4 with Tabby is planned for a later phase.','ليس للطلبات الدولية. يتم تأكيد Apple Pay وGoogle Pay والبطاقات فوراً. الدفع على 4 دفعات عبر تابي مخطط له لاحقاً.')],
+  [T('Can you grind the beans?','هل يمكن طحن الحبوب؟'),T('Yes. Choose whole bean, espresso, filter or French press on the product page.','نعم. اختر حبوباً كاملة أو طحن إسبريسو أو فلتر أو فرنش بريس من صفحة المنتج.')],
+  [T('Damaged or wrong item?','منتج تالف أو خاطئ؟'),T('Send a photo on WhatsApp within 3 days. We replace it or refund you; no need to send it back.','أرسل صورة عبر واتساب خلال 3 أيام. سنستبدله أو نعيد المبلغ دون الحاجة لإرجاعه.')]
+ ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
+ </div></section>`}
+
+function about(){return `<section class="band"><div class="wrap split">
+ <div><h1>${T('About Degayo UAE','عن ديغايو الإمارات')}</h1>
+ <p>${T('Degayo Coffee and Roleaf Tea are brands of Global Coffee Resources Sdn Bhd (GCR), a beverage solutions company in Shah Alam, Malaysia. GCR supplies coffee, tea, syrups, machines and barista training to cafés, hotels, offices and restaurants across Malaysia.','ديغايو للقهوة ورولييف للشاي علامتان تابعتان لشركة Global Coffee Resources Sdn Bhd، وهي شركة حلول مشروبات في شاه علم بماليزيا. تزوّد الشركة المقاهي والفنادق والمكاتب والمطاعم في ماليزيا بالقهوة والشاي والشراب والآلات وتدريب الباريستا.')}</p>
+ <p>${T('GCR has shown its coffee and tea at Gulfood in Dubai. This online store is the next step: serving coffee lovers and cafés in the UAE directly.','عرضت الشركة قهوتها وشايها في معرض جلفود في دبي. هذا المتجر الإلكتروني هو الخطوة التالية: خدمة محبي القهوة والمقاهي في الإمارات مباشرة.')}</p>
+ <p class="meta">${T('Sources: company website and online shop; Gulfood exhibitor listing; MATRADE Malaysian Brands directory.','المصادر: موقع الشركة ومتجرها الإلكتروني؛ قائمة العارضين في جلفود؛ دليل العلامات الماليزية من MATRADE.')}</p></div>
+ <div>${hero()}</div></div></section>`}
+
+function contact(){return `<section class="band"><div class="wrap two">
+ <div><h1>${T('Contact us','اتصل بنا')}</h1><p>${T('We reply in English or Arabic.','نرد بالإنجليزية أو العربية.')}</p>
+ <form id="cf" novalidate>
+  <div class="f"><label for="cn">${T('Name','الاسم')}</label><input id="cn" autocomplete="off"><span class="err" id="e-cn"></span></div>
+  <div class="f"><label for="ce">${T('Email','البريد الإلكتروني')}</label><input id="ce" type="email" dir="ltr" autocomplete="off"><span class="err" id="e-ce"></span></div>
+  <div class="f"><label for="ct">${T('Topic','الموضوع')}</label><select id="ct"><option>${T('Product question','سؤال عن منتج')}</option><option>${T('Order status','حالة الطلب')}</option><option>${T('Corporate gifts','هدايا الشركات')}</option><option>${T('Other','أخرى')}</option></select></div>
+  <div class="f"><label for="cm">${T('Message','الرسالة')}</label><textarea id="cm"></textarea><span class="err" id="e-cm"></span></div>
+  <button class="btn" type="submit">${T('Send message (demo)','أرسل الرسالة (تجريبي)')}</button>
+  <p class="meta" style="margin-top:8px">${T('Demo form: nothing is sent.','نموذج تجريبي: لا يتم إرسال أي شيء.')}</p>
+ </form></div>
+ <aside class="sum"><h3>${T('Other ways','طرق أخرى')}</h3>
+  <p><b>WhatsApp</b><br><span dir="ltr">+971 50 000 0000</span> <span class="meta">(${T('sample number','رقم تجريبي')})</span></p>
+  <p><b>${T('Email','البريد')}</b><br>hello@degayo-uae.example</p>
+  <p><b>${T('Hours','ساعات العمل')}</b><br>${T('Mon–Fri, 9am–6pm UAE time (GST)','الاثنين–الجمعة، 9 صباحاً–6 مساءً بتوقيت الإمارات')}<br><span class="meta">${T('Same as 1pm–10pm Malaysia time','يعادل 1 ظهراً–10 مساءً بتوقيت ماليزيا')}</span></p>
+  <p><b>Instagram</b><br>@sample.account <span class="meta">(${T('sample','تجريبي')})</span></p>
+ </aside></div></section>`}
+
+function privacy(){return `<section class="band"><div class="wrap" style="max-width:860px">
+ <h1>${T('Privacy & security','الخصوصية والأمان')}</h1>
+ <p>${T("We protect your data in line with the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021) and Malaysia's PDPA 2010 (amended 2024). Data controller: Global Coffee Resources Sdn Bhd, Malaysia (prototype example). Order data is sent to Malaysia to fulfil your order.",'نحمي بياناتك وفقاً لقانون حماية البيانات الشخصية الإماراتي (المرسوم بقانون اتحادي رقم 45 لسنة 2021) وقانون حماية البيانات الماليزي 2010. المتحكم في البيانات: Global Coffee Resources Sdn Bhd، ماليزيا (مثال للنموذج). تُرسل بيانات الطلب إلى ماليزيا لتنفيذ طلبك.')}</p>
+ <div class="tbl"><table><thead><tr><th>${T('Data','البيانات')}</th><th>${T('Why','الغرض')}</th><th>${T('Kept for','مدة الحفظ')}</th></tr></thead><tbody>
+ <tr><td>${T('Name, address, phone','الاسم والعنوان والهاتف')}</td><td>${T('Delivery and WhatsApp updates','التوصيل وتحديثات واتساب')}</td><td>${T('As long as UAE and Malaysian tax record rules require (about 5–7 years), then deleted','حسب متطلبات حفظ السجلات الضريبية في الإمارات وماليزيا (حوالي 5–7 سنوات) ثم تُحذف')}</td></tr>
+ <tr><td>${T('Email','البريد الإلكتروني')}</td><td>${T('Order emails; offers only if you opt in','رسائل الطلب؛ العروض فقط عند موافقتك')}</td><td>${T('Until you unsubscribe','حتى إلغاء الاشتراك')}</td></tr>
+ <tr><td>${T('Payment data','بيانات الدفع')}</td><td>${T('Handled only by the payment gateway','تعالجها بوابة الدفع فقط')}</td><td>${T('Never stored by the shop','لا يخزنها المتجر أبداً')}</td></tr>
+ </tbody></table></div>
+ <h2 style="margin-top:28px">${T('How we protect payments','كيف نحمي المدفوعات')}</h2>
+ <ul><li>${T('HTTPS (TLS encryption) on every page.','اتصال HTTPS مشفر في كل الصفحات.')}</li><li>${T('A PCI DSS-compliant payment gateway; card numbers never touch our servers.','بوابة دفع معتمدة بمعيار PCI DSS؛ أرقام البطاقات لا تصل إلى خوادمنا.')}</li><li>${T('3-D Secure for cards, device checks for Apple Pay and Google Pay.','تحقق ثلاثي الأبعاد للبطاقات، وتحقق الجهاز لـ Apple Pay وGoogle Pay.')}</li><li>${T('Fraud screening and limits on payment attempts.','فحص الاحتيال وحدود لمحاولات الدفع.')}</li><li>${T('Limited, logged staff access to customer data.','وصول محدود ومسجل للموظفين إلى بيانات العملاء.')}</li></ul>
+ <h2 style="margin-top:28px">${T('Your rights','حقوقك')}</h2>
+ <p>${T('Ask for a copy, a correction or deletion of your data at any time on the Contact page. We reply within 3 working days.','اطلب نسخة من بياناتك أو تصحيحها أو حذفها في أي وقت عبر صفحة الاتصال. نرد خلال 3 أيام عمل.')}</p>
+ <p class="meta">${T('Prototype: this policy is a coursework sample, not a legal document.','نموذج: هذه السياسة مثال لمشروع دراسي وليست وثيقة قانونية.')}</p>
+ </div></section>`}
+
+function notFound(){return `<section class="band"><div class="wrap empty"><h1>${T('Page not found','الصفحة غير موجودة')}</h1><a class="btn" href="#/">${T('Go home','الرئيسية')}</a></div></section>`}
+
+/* ---------- presenter guide (English, for the lecturer) ---------- */
+const SEC={1:'Business profile & market',2:'Storefront design',3:'Localisation',4:'Payment, privacy, trust & security',5:'Customer journey',6:'TAM & usability'};
+const PAGEMAP=[
+ ['Home','#/',[1,2,3,4],'Value proposition (specialty coffee roasted in Malaysia, AED prices with import VAT prepaid), popular products, roast finder, Ramadan gifts, trade teaser, trust strip.'],
+ ['Equipment & syrups','#/shop?cat=equip',[1,2,5],'Third-party café brands (Rancilio, Dalla Corte, Mahlkönig, DaVinci Gourmet) shown as "price on request" with a trade quote, not sold through the cart.'],
+ ['Shop','#/shop',[2,3],'Search (English or Arabic), 5 category filters incl. syrups and equipment, AED/USD switch.'],
+ ['Product page','#/product/red-blend',[2,3,4,5],'Size and grind options, tasting notes, brew guide, DDP price, halal status shown honestly, label languages.'],
+ ['Cart','#/cart',[2,4,5],'Free-shipping bar (from AED 250), VAT shown inside the total, no fees on arrival.'],
+ ['Checkout (3 steps)','#/checkout',[2,3,4,5],'UAE address format (emirate, area, building, optional Makani, no postcode, +971 check), express only in 3 emirates, card / Apple Pay / Google Pay (simulated; Tabby marked phase 2), gift card language and message, order note, cross-border data consent.'],
+ ['For cafés (B2B)','#/trade',[1,2,5],'Purchase-enquiry journey for cafés and hotels: wholesale, private-label roasting, tea, machines.'],
+ ['Shipping & FAQ','#/shipping',[3,4],'DDP, freshness, halal status, no COD, grinding, refunds.'],
+ ['About','#/about',[1],'Company background with sources.'],
+ ['Contact','#/contact',[2,3],'Enquiry form (demo), WhatsApp, GST hours, English/Arabic.'],
+ ['Privacy & security','#/privacy',[4],'UAE PDPL (Decree-Law 45/2021), PDPA 2010, data controller, cross-border transfer, retention, TLS, PCI DSS, 3-D Secure.']
+];
+const JOURNEY=[['#/','Discover: Layla lands on Home from an Instagram ad'],['#/shop','Browse: switches to Arabic, filters Coffee'],['#/product/red-blend','Decide: picks 1 kg, reads brew guide and delivery time'],['#/cart','Cart: VAT shown, free shipping reached'],['#/checkout','Checkout: Dubai address → standard delivery → Apple Pay (simulated) → confirmation'],['#/product/rancilio','B2B: café owner looks at a Rancilio machine'],['#/trade?item=rancilio','B2B: sends one quote request for machine, beans and training']];
+const TAM=[
+ ['Perceived usefulness (PU)','One supplier for beans, tea, syrups and equipment; AED prices with import VAT prepaid; grind options; 4–7 day delivery; tasting notes and roast filter; size options; gift box for Ramadan; B2B enquiry for cafés.'],
+ ['Perceived ease of use (PEOU)','English/Arabic switch with full right-to-left layout; 6-item menu; search in both languages; 3-step checkout; UAE address format; Apple Pay; WhatsApp.'],
+ ['External variable: trust (Gefen et al., 2003)','DDP (no surprise fees), familiar payment brands, privacy page with cross-border consent, honest halal status, refund by photo, tracking, sourced company facts.'],
+ ['Attitude → intention to use','Local payment habits (Apple Pay, later Tabby), gifting culture (Ramadan/Eid box), Arabic support and GST hours lower the barrier to a first cross-border order.']
+];
+const TASKS=[['Find a coffee that suits milk drinks and open it','ابحث عن قهوة تناسب المشروبات بالحليب وافتحها'],['Add the 1 kg size of Signature Red Blend to the cart','أضف حجم 1 كغ من ريد بلند إلى السلة'],['Find out whether you pay anything when the parcel arrives','اعرف هل ستدفع شيئاً عند وصول الطرد'],['Check out with Apple Pay using sample data','أكمل الطلب بـ Apple Pay ببيانات تجريبية'],['Switch to Arabic and send a café trade enquiry','حوّل إلى العربية وأرسل استفساراً تجارياً لمقهى']];
+const LIKERT=['PU1 This site would help me buy specialty coffee quickly.','PU2 Seeing AED prices with VAT and duty included helps me decide.','PU3 The tasting notes and brew guides are useful.','PEOU1 The site is easy to use.','PEOU2 It is easy to find the product I want.','PEOU3 The checkout steps are clear.','T1 I would trust this site with my order.','T2 I am confident I will not pay surprise fees.'];
+const RISKS=[
+ ['Food import registration in the UAE (e.g. Dubai Municipality product registration; check the current system)','Products could be held at customs','Register products, or start through a UAE importer or distributor that already handles registration','Not checked yet'],
+ ['Arabic labelling rules for food (UAE/GSO labelling standards)','Labels must show Arabic','Print Arabic and English labels; the site already says so','Not checked yet'],
+ ['Halal certificate accepted by UAE authorities','Main trust point for many buyers','Confirm an accepted certificate before claiming it; the site does not claim one','Not checked yet'],
+ ['UAE customs duty and 5% import VAT on parcels (a duty-free threshold, often cited as AED 1,000, may apply)','Surprise fees would break trust','Ship DDP through the courier; the site does not claim UAE VAT registration','Rate and threshold to recheck'],
+ ['Payments: a Malaysian company accepting cards, Apple Pay and Tabby in AED','Some providers need a UAE entity','Use a gateway that supports cross-border merchants; Tabby shown as phase 2 on the site','Not checked yet'],
+ ['Third-party brands (Rancilio, Dalla Corte, Mahlkönig, DaVinci Gourmet)','Mahlkönig already has a long-term UAE partner (Boncafé Middle East); DaVinci Gourmet already sells in the Middle East','Offer them only by quote, bundled with GCR beans and service, and ask each brand owner before selling in the UAE','Not checked yet'],
+ ['Launch route','Direct shipping may be slow to approve','Phase 1: sell through a UAE importer or distributor that handles registration; phase 2: own store with local stock','Plan']
+];
+function guide(){
+ const ut=JSON.parse(localStorage.getItem('dg_ut')||'{}');
+ return `<div class="row" style="justify-content:space-between"><h2 style="margin:0">Mission 2 guide</h2><button class="btn ghost" type="button" id="gclose" style="min-height:44px;padding:6px 14px">Close</button></div>
+ <p class="meta">For the presentation. Maps each screen to the brief (Part A, sections 1–6). Open it from the footer link, or add ?present to the address to show a floating button.</p>
+ <h3>1 · Business profile & market</h3>
+ <p><b>Business:</b> Global Coffee Resources Sdn Bhd (GCR), Shah Alam, Selangor. A beverage solutions SME (about 51–200 staff, operating since about 2013 per a business directory) supplying cafés, hotels, offices and restaurants. Own brands: Degayo Coffee and Roleaf Tea. It runs a Malaysian online shop and has exhibited at Gulfood in Dubai.</p>
+ <p><b>Why GCR and not Meet Mee:</b> the team first built a Meet Mee storefront for Indonesia. Meet Mee has better public data (a 2026 MyStartr campaign) but faces BPOM food registration in Indonesia. GCR has its own consumer brands, an existing online shop and documented activity in Dubai, so its cross-border story is stronger.</p>
+ <p><b>Why GCR over Skinlab Biochem Resources:</b> Skinlab is an OEM/ODM manufacturer that makes skincare for other brands, with no consumer brand of its own on its website, so a consumer storefront would not fit its real model. GCR has its own consumer brands and already shows its products in the Middle East.</p>
+ <p><b>Why one country first:</b> one market keeps the first launch affordable: one set of food rules, one courier route, one currency and one language pair. Phase 1 is the UAE; Phase 2 adds GCC neighbours (Saudi Arabia, Qatar, Kuwait, Oman, Bahrain) by adding their currencies, shipping zones and registrations to the same site.</p>
+ <p><b>Market:</b> United Arab Emirates. GCR has already exhibited in Dubai; the UAE has a strong café culture, high card and mobile-wallet use, and an English plus Arabic market that tests localisation well.</p>
+ <div class="tbl"><table><thead><tr><th>Market</th><th>Fit</th><th>Barrier</th><th>Pick?</th></tr></thead><tbody>
+ <tr><td>UAE</td><td>GCR already exhibited in Dubai; café culture; high spending; English widely used</td><td>Food registration, Arabic labels</td><td><b>Yes</b></td></tr>
+ <tr><td>Saudi Arabia</td><td>Bigger population, coffee culture</td><td>Stricter registration (SFDA), Arabic only</td><td>Later</td></tr>
+ <tr><td>Singapore</td><td>Close, English</td><td>Crowded specialty coffee market, little Malaysian advantage</td><td>No</td></tr>
+ </tbody></table></div>
+ <p><b>Persona (B2C):</b> Layla, 32, marketing manager in Business Bay, Dubai. Has a home espresso machine, pays with Apple Pay, gives coffee and tea gifts during Ramadan and Eid, and dislikes extra fees on deliveries.</p>
+ <p><b>Persona (B2B):</b> Omar, owner of a small specialty café in Jumeirah, looking for a reliable bean supplier and staff training.</p>
+ <p class="meta">Back both personas with 2–3 sources (for example DataReportal UAE, UAE payment surveys) and, if possible, short chats with Arab or UAE students at UPM.</p>
+ <p><b>Value proposition:</b> specialty coffee and Roleaf tea roasted and packed in Malaysia, priced in dirhams with import VAT and duty prepaid, in English and Arabic, with a trade channel for cafés.</p>
+ <p><b>Why a consumer shop for a B2B company:</b> the B2C store builds brand awareness and tests demand at low cost; trade enquiries from cafés and hotels bring the volume. GCR already runs a consumer Shopify store in Malaysia, so this extends a model it knows.</p>
+ <p class="meta"><b>Still to add before presenting:</b> (1) a price check: 3–5 real 250 g prices from UAE roasters, with date and source, then adjust the sample prices; (2) one real courier quote for 1 kg Klang Valley to Dubai and a landed-cost line (product, freight, VAT/duty, gateway fee, margin); (3) a rough market size from a cited source; (4) confirm from GCR's public pages whether it roasts in-house (its website lists contract roasting).</p>
+ <h3>Screen map</h3>
+ <div class="tbl"><table><thead><tr><th>Screen</th><th>Sections</th><th>What to point out</th></tr></thead><tbody>
+ ${PAGEMAP.map(([n,h,s,w])=>`<tr><td><a href="${h}" data-gnav>${n}</a></td><td><div class="secmap">${s.map(x=>`<span title="${SEC[x]}">${x}</span>`).join('')}</div></td><td>${w}</td></tr>`).join('')}
+ </tbody></table></div>
+ <h3>5 · Customer journey demo</h3>
+ <ol>${JOURNEY.map(([h,t])=>`<li><a href="${h}" data-gnav>${t}</a></li>`).join('')}</ol>
+ <h3>4 · Payment, privacy, trust & security</h3>
+ <ul><li>Payments: Visa/Mastercard with 3-D Secure, Apple Pay, Google Pay (simulated; no card fields on the site). Tabby pay-in-4 planned for phase 2.</li><li>Privacy: UAE PDPL (Decree-Law 45/2021) and PDPA 2010, named data controller, consent to cross-border transfer, retention rule, user rights, opt-in marketing.</li><li>Security: TLS, PCI DSS gateway, fraud screening, limited staff access.</li><li>Trust: DDP pricing, roast dates, honest halal status, refund by photo, tracking, WhatsApp support in English and Arabic.</li></ul>
+ <h3>6 · Technology Acceptance Model (TAM, Davis, 1989) applied to design</h3>
+ <div class="tbl"><table><thead><tr><th>Construct</th><th>Design choice</th></tr></thead><tbody>${TAM.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>
+ <h3>6 · Peer usability test</h3>
+ <p>Run with at least 5 testers (include Arabic speakers if you can). Time each task, then ask the 8 questions below on a 1–5 scale and report the averages. Say in the report that classmates are not real UAE customers.</p>
+ <div class="tbl"><table class="ut"><thead><tr><th>Task</th><th>Tester</th><th>Done? / time</th><th>Problem seen</th></tr></thead><tbody>
+ ${TASKS.map(([te,ta],i)=>`<tr><td>${te}<br><span class="meta" dir="rtl">${ta}</span></td>${['who','ok','note'].map(k=>`<td><input id="ut-${i}-${k}" data-ut="${i}-${k}" value="${esc(ut[i+'-'+k]||'')}" aria-label="${te}: ${k}"></td>`).join('')}</tr>`).join('')}
+ <tr><td><b>Change made after testing</b></td><td colspan="3"><input id="ut-chg" data-ut="chg" value="${esc(ut.chg||'')}" aria-label="Change made after testing"></td></tr>
+ </tbody></table></div>
+ <p><b>Questionnaire (1 = strongly disagree, 5 = strongly agree):</b></p>
+ <ol>${LIKERT.map(q=>`<li>${q}</li>`).join('')}</ol>
+ <h3>Risks and how to handle them</h3>
+ <div class="tbl"><table><thead><tr><th>Rule</th><th>Impact</th><th>Plan</th><th>Status</th></tr></thead><tbody>${RISKS.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="meta">Prices, sizes and shipping fees are prototype samples. Product names come from GCR's public listings.</p>`}
+
+/* ---------- router ---------- */
+function route(){
+ const h=location.hash.slice(1)||'/';const path=h.split('?')[0];const parts=path.split('/').filter(Boolean);
+ const qsp=new URLSearchParams(h.split('?')[1]||'');if(parts[0]==='shop'&&CATS[qsp.get('cat')]){S.cat=qsp.get('cat');S.q=''}
+ let html;
+ if(!parts.length)html=home();
+ else if(parts[0]==='shop')html=shop();
+ else if(parts[0]==='product')html=product(parts[1]);
+ else if(parts[0]==='cart')html=cartView();
+ else if(parts[0]==='checkout')html=checkout();
+ else if(parts[0]==='order')html=order(parts[1]);
+ else if(parts[0]==='trade')html=trade();
+ else if(parts[0]==='shipping')html=shipping();
+ else if(parts[0]==='about')html=about();
+ else if(parts[0]==='contact')html=contact();
+ else if(parts[0]==='privacy')html=privacy();
+ else html=notFound();
+ shell(path);
+ document.getElementById('app').innerHTML=html;
+ const tk=TITLES[parts[0]||'']||TITLES[''];document.title=(parts[0]==='product'&&byId[parts[1]]?L(byId[parts[1]].n):T(tk[0],tk[1]))+(parts[0]?' · Degayo UAE':'');
+ for(const el of document.querySelectorAll('#app form input,#app form select,#app form textarea')){if(document.getElementById('e-'+el.id))el.setAttribute('aria-describedby','e-'+el.id)}
+ if(S.guide)document.getElementById('drawer').innerHTML=guide();
+}
+let lastPath='';
+window.addEventListener('hashchange',()=>{const p=location.hash.split('?')[0];if(p!==lastPath){S.size=0;S.grind=0;qty=1}route();if(p!==lastPath){scrollTo(0,0);document.getElementById('app').focus({preventScroll:true})}lastPath=p});
+
+/* ---------- actions ---------- */
+let tt;function toast(m){const b=document.getElementById('toastbox');b.innerHTML=`<div class="toast">${m}</div>`;clearTimeout(tt);tt=setTimeout(()=>b.innerHTML='',10000)}
+function add(id,n=1,s=0,g=0){if(byId[id].trade){location.hash='#/trade?item='+id;return}const c=S.cart.find(x=>x.id===id&&(x.s||0)===s&&(x.g||0)===g);if(c)c.qty+=n;else S.cart.push({id,qty:n,s,g});save();toast(`${esc(L(byId[id].n))} ${T('added to cart','أُضيف إلى السلة')}. <a href="#/cart">${T('View','عرض')}</a>`);shell(location.hash.slice(1).split('?')[0]||'/')}
+function setErr(id,msg){const e=document.getElementById('e-'+id);if(e)e.textContent=msg||'';const i=document.getElementById(id);if(i)i.setAttribute('aria-invalid',msg?'true':'false');return !msg}
+const vEmail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.id==='wa'){e.preventDefault();toast(T('Demo: this would open a WhatsApp chat with +971 50 000 0000 (sample number).','تجريبي: سيفتح هذا محادثة واتساب مع ‎+971 50 000 0000 (رقم تجريبي).'));return}
+ if(t.dataset.lang){S.lang=t.dataset.lang;save();route();return}
+ if(t.dataset.cur){S.cur=t.dataset.cur;save();route();return}
+ if(t.dataset.add){add(t.dataset.add);return}
+ if(t.dataset.size){S.size=+t.dataset.size;route();return}
+ if(t.dataset.grind){S.grind=+t.dataset.grind;route();return}
+ if(t.id==='qm'){qty=Math.max(1,qty-1);document.getElementById('qv').textContent=qty;return}
+ if(t.id==='qp'){qty=Math.min(20,qty+1);document.getElementById('qv').textContent=qty;return}
+ if(t.id==='addp'){const p=byId[t.dataset.id];add(p.id,qty,Math.min(S.size,p.sizes.length-1),p.cat==='coffee'&&p.id!=='drip-bags'?S.grind:0);qty=1;document.getElementById('qv').textContent=1;return}
+ if(t.dataset.cat){S.cat=t.dataset.cat;if(location.hash.includes('?'))history.replaceState(null,'','#/shop');route();return}
+ if(t.hasAttribute('data-reset')){S.cat='all';S.q='';history.replaceState(null,'','#/shop');route();return}
+ if(t.dataset.inc||t.dataset.dec||t.dataset.del){const i=+(t.dataset.inc??t.dataset.dec??t.dataset.del);const c=S.cart[i];
+  if(t.dataset.inc!==undefined)c.qty=Math.min(20,c.qty+1);if(t.dataset.dec!==undefined)c.qty--;if(t.dataset.del!==undefined||c.qty<1)S.cart.splice(i,1);save();route();return}
+ if(t.dataset.step){S.step=+t.dataset.step;route();scrollTo(0,0);return}
+ if(t.id==='sample'){const v={fn:'Layla Hassan',ph:'+971 50 000 0000',em:'layla@example.com',pv:'Dubai',ar:'Business Bay',ad:'Sample Tower, Marasi Drive, Flat 1204',mk:'12345 67890'};for(const k in v)document.getElementById(k).value=v[k];return}
+ if(t.id==='place'){if(!document.getElementById('agree').checked){setErr('agree',T('Please tick this to continue.','يرجى التأشير للمتابعة.'));return}
+  const tot=totals();const no='DGUAE-'+String(Date.now()).slice(-6);const pn=PAYS.find(p=>p[0]===S.pay);
+  sessionStorage.setItem('dg_order',JSON.stringify({no,total:tot.total,payName:L(pn[1])}));
+  S.cart=[];S.step=1;S.addr=null;save();location.hash='#/order/'+no;return}
+ if(t.id==='guidebtn'||t.id==='guidebtn2'){S.guide=true;openGuide();return}
+ if(t.id==='gclose'){closeGuide();return}
+ if(t.hasAttribute('data-gnav')&&innerWidth<900)closeGuide();
+});
+document.getElementById('shade').addEventListener('click',()=>closeGuide());
+document.addEventListener('keydown',e=>{if(!S.guide)return;if(e.key==='Escape'){closeGuide();return}
+ if(e.key==='Tab'){const f=[...document.querySelectorAll('#drawer a,#drawer button,#drawer input')];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+function openGuide(){const d=document.getElementById('drawer');d.innerHTML=guide();d.classList.add('open');d.setAttribute('aria-hidden','false');document.getElementById('shade').classList.remove('hidden');document.getElementById('gclose').focus()}
+function closeGuide(){S.guide=false;const d=document.getElementById('drawer');d.classList.remove('open');d.setAttribute('aria-hidden','true');document.getElementById('shade').classList.add('hidden');const g=document.getElementById('guidebtn');(g.offsetParent?g:document.getElementById('guidebtn2')).focus()}
+document.addEventListener('input',e=>{
+ if(e.target.id==='q'){S.q=e.target.value;const pos=e.target.selectionStart;route();const q=document.getElementById('q');q.focus();q.setSelectionRange(pos,pos)}
+ if(e.target.dataset.ut){const ut=JSON.parse(localStorage.getItem('dg_ut')||'{}');ut[e.target.dataset.ut]=e.target.value;localStorage.setItem('dg_ut',JSON.stringify(ut))}
+});
+document.addEventListener('change',e=>{
+ if(e.target.name==='ship'){S.ship=e.target.value;route()}
+ if(e.target.name==='gl'){S.giftLang=e.target.value}
+ if(e.target.name==='pay'){S.pay=e.target.value;document.getElementById('paynote').textContent=payNote()}
+ if(e.target.id==='agree')setErr('agree','');
+});
+document.addEventListener('submit',e=>{e.preventDefault();const v=k=>document.getElementById(k).value.trim();
+ if(e.target.id==='f1'){let ok=true;
+  ok=setErr('fn',v('fn')?'':T('Name is required.','الاسم مطلوب.'))&&ok;
+  ok=setErr('ph',/^(\+971|00971|0)5\d{8}$/.test(v('ph').replace(/[\s-]/g,''))?'':T('Enter a UAE mobile number, e.g. +971 50 123 4567.','أدخل رقم جوال إماراتي، مثال: +971 50 123 4567.'))&&ok;
+  ok=setErr('em',vEmail(v('em'))?'':T('Enter a valid email.','أدخل بريداً صحيحاً.'))&&ok;
+  ok=setErr('pv',v('pv')?'':T('Choose an emirate.','اختر الإمارة.'))&&ok;
+  ok=setErr('ar',v('ar')?'':T('Area is required.','المنطقة مطلوبة.'))&&ok;
+  ok=setErr('ad',v('ad')?'':T('Building and street are required.','المبنى والشارع مطلوبان.'))&&ok;
+  if(!ok){document.querySelector('[aria-invalid=true]')?.focus();return}
+  S.addr={fn:v('fn'),ph:v('ph'),em:v('em'),pv:v('pv'),ar:v('ar'),ad:v('ad'),mk:v('mk'),nt:v('nt'),gm:document.getElementById('gm')?v('gm'):''};if(!EXP_OK.includes(S.addr.pv))S.ship='std';S.step=2;route();scrollTo(0,0)}
+ if(e.target.id==='cf'){let ok=true;
+  ok=setErr('cn',v('cn')?'':T('Name is required.','الاسم مطلوب.'))&&ok;
+  ok=setErr('ce',vEmail(v('ce'))?'':T('Enter a valid email.','أدخل بريداً صحيحاً.'))&&ok;
+  ok=setErr('cm',v('cm').length>=5?'':T('Write your message.','اكتب رسالتك.'))&&ok;
+  if(!ok)return;e.target.reset();toast(T('Thanks! Demo message received. We usually reply within 1 working day.','شكراً! تم استلام الرسالة التجريبية. نرد عادة خلال يوم عمل.'))}
+ if(e.target.id==='tf'){let ok=true;
+  ok=setErr('tb',v('tb')?'':T('Business name is required.','اسم النشاط مطلوب.'))&&ok;
+  ok=setErr('tc',vEmail(v('tc'))?'':T('Enter a valid work email.','أدخل بريد عمل صحيحاً.'))&&ok;
+  if(!ok)return;e.target.reset();toast(T('Thanks! Demo enquiry received. Our trade team would reply within 2 working days.','شكراً! تم استلام الاستفسار التجريبي. سيرد فريقنا التجاري خلال يومي عمل.'))}
+});
+lastPath=location.hash.split('?')[0];
+if(/present/.test(location.search+location.hash))document.body.classList.add('present');
+route();
+}
+</script>
+</body>
+</html>

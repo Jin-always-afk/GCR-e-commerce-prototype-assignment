@@ -1,4 +1,4 @@
-DEGAYO UAE (GLOBAL COFFEE RESOURCES) - Student Assignment to build an international e-commerce platform for a business.
+DEGAYO UAE (GBC) - Student Assignment to build an international e-commerce platform for a business.
 =============================================================================
 
 FILES
